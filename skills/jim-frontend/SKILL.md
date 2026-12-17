@@ -17,3 +17,7 @@ description: 修改 Jim NestJS Admin 已有 Vue 3 页面、PlusForm 表单、虚
 ## 验收
 
 运行相关的 `admin/test/crud-layout.browser.mjs` 或 `admin/test/crud-rank.browser.mjs`。覆盖 390px、桌面、切换左树、滚动后打开行菜单、取消操作及权限变化。确认弹层仍指向正确的记录 ID。
+
+## 审批单据布局
+
+复用 `admin/src/components/Crud/BusinessDocument.vue`。单号和合计放页首，基础信息随容器分列。明细支持数值右对齐与明确指定可合计列，窄屏切换为逐行展示。引用和附件用具名插槽。禁止从掩码字段推导金额。预览、历史与详情保持同一字段语义，办理区域保留在工作流宿主。
