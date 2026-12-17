@@ -24,3 +24,5 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 本地开发 MCP 的 inspect_module 返回 document、review.generated 与权限清单。模板只对明确给出 options.reviewFields 的有效规格生成审批。使用 audit_module({spec, approval:true, grants}) 只读检查源码和权限差集，grants 仅传权限码数组。缺项和未验证都要报告，调用成功不表示 ready。真实数据库迁移、角色可见范围及工作流发布另验。
 
 可选 evidence（CLI 用 `--evidence evidence.json`）只传同一租户的 migrations 迁移类名、components 菜单组件键、permissions 申请人权限码、publishedSources 已发布单据来源四个字符串数组。未提供时 runtime 为 null，勿把静态结果当成运行验收。拒绝提交真实授权材料。
+
+对照 `inspect_module` / `audit_module` 和 CLI `plan` / `audit` 的 `document.localeKeys`、`sharedLabels`、`displayFields`、`submissionHistory`。让使用者看懂哪些业务字段需补译、哪些系统列可复用。交付前实际验证驳回重提后的两个实例及非参与人隔离，静态结果不能替代验收。
