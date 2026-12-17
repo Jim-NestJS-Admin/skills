@@ -30,4 +30,4 @@ pnpm jim init ../demo --modules supplier,member
 
 ## 检查模块依赖
 
-先运行 `node dist/scripts/jim.js modules member` 或 module_dependencies。核对 requested、added、order，会员依赖 CMS。初始化预览的 dependencies 列出自动加入的依赖。检查新项目有无未授权的可选模块，按 START.md 用本地指南和 doctor 核对。
+先运行 `node dist/scripts/jim.js modules member` 或 module_dependencies。核对 requested、added、order，会员依赖 CMS。初始化预览的 dependencies 列出自动加入的依赖。检查新项目有无未授权的可选模块，按 START.md 用本地指南和 doctor 核对。后端导出 OpenAPI 后先核实契约与 Git 提交号，再生成前端客户端。新仓库只有 git init 时缺少来源版本，不可使用虚构哈希。
