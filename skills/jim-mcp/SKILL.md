@@ -30,3 +30,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 项目体检
 
 通过 jim://codegen/examples/supply 和 get_development_guide 读取主子审批示例。调用 project_doctor({spec,grants,evidence}) 复用离线诊断。只传规格、套餐权限码和 migrations、components、permissions、publishedSources 四项字符串数组。不可发送账号、连接串、密钥、单据或 .env。缺证据时报告缺项，勿补造通过结果。本地 CLI 可额外检查 Git 和显式 --live 本机连接。
+
+## 工具发现与送审对比
+
+每次授权或组织变化后重新 tools/list。读取 structuredContent.data，旧客户端可读文本 JSON。给 list_resources 传入 {"review":true} 获取当前授权范围内的高风险和推断动作。describe_resource 返回动作 classification。检查 inferred 动作，涉及写入时不要依赖 HTTP 方法猜测。只读业务工具 workflow.compare_submissions 需要 previousInstanceId 和 currentInstanceId。先核对本人有两版及业务单据权限。禁止跨单、跨组织、猜测隐藏金额或按名称配对行。测试无 scope、撤权、未参与、错误版本和重复请求。开发 MCP 的 run_checks 仅在受信任的工作区授权后使用。

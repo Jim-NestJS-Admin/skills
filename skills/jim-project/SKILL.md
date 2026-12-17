@@ -27,3 +27,7 @@ pnpm jim init ../demo --modules supplier,member
 在 server 执行 `node dist/scripts/jim.js audit spec.json --approval --grants grants.json`。grants 文件只包含已授权的权限码数组。未提供时 package 为 null，命令退出非零。检查新项目选中的示例模块，空库迁移后再执行一次，确认可重试。
 
 可选 evidence（CLI 用 `--evidence evidence.json`）只传同一租户的 migrations 迁移类名、components 菜单组件键、permissions 申请人权限码、publishedSources 已发布单据来源四个字符串数组。未提供时 runtime 为 null，勿把静态结果当成运行验收。拒绝提交真实授权材料。
+
+## 检查模块依赖
+
+先运行 `node dist/scripts/jim.js modules member` 或 module_dependencies。核对 requested、added、order，会员依赖 CMS。初始化预览的 dependencies 列出自动加入的依赖。检查新项目有无未授权的可选模块，按 START.md 用本地指南和 doctor 核对。
