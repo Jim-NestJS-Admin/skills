@@ -48,3 +48,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 源码对照版本为 [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58)。分支功能在合并前可能尚未进入主线。每项技能可单独安装，正文使用中文。已实测 CLI 本地发现与 Codex 项目级复制，其他客户端需单独验收。
 
 维护者可在具备 Python 3 和 PyYAML 的环境运行 `python tests/check.py`。若相邻目录有对应版本的 server 和 admin，再运行 `python tests/check.py --workspace ..` 检查引用的源码入口。这些检查不访问数据库、不验证外部模型生成质量。
+
+## 验收带明细的领用单
+
+从 [物资领用示例](skills/jim-approval/references/supply.json) 开始。让 $jim-crud 预览主子表，$jim-approval 核对禁止自审和金额回写，$jim-mcp 用 project_doctor 列出缺失证据。CLI 的 --live 仅用于本机开发环境。

@@ -17,7 +17,7 @@ pnpm jim doctor
 pnpm jim init ../demo --modules supplier,member
 ```
 
-- doctor 检查仓库和工具状态，不证明数据库可连接。核对两个仓库提交及 git status，包括未跟踪文件。模板从 Git 索引读取，别替用户暂存改动。
+- doctor 默认离线检查工具、依赖、环境和接口摘要。需要模块诊断时传规格及 --grants、--evidence。显式 --live 限本机 development 回环 IP，仅查询 MySQL 迁移记录和 Redis PING，不执行迁移或写数据。核对两个仓库提交及 git status，包括未跟踪文件。模板从 Git 索引读取，别替用户暂存改动。
 - 预览应含 supplier、member 和自动加入的 cms。order 单独选择。省略模块列表会关闭这四个可选模块，源码、全量类型和公共迁移仍保留。
 - 只要求预览就返回版本、启用模块、依赖和目标目录。获准实际创建后，对同一命令追加 `--apply`。父目录必须存在，目标须全新。失败后检查残留，不删除已有目录重试。
 - 核对新目录的 `jim-project.json`、`server/src/examples.ts` 与两个项目锁文件。检查没有复制环境凭据和 Git 历史。后续配置独立数据库、菜单和初始化账号需另行授权。
