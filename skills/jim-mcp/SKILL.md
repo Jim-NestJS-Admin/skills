@@ -34,3 +34,8 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 工具发现与送审对比
 
 每次授权或组织变化后重新 tools/list。读取 structuredContent.data，旧客户端可读文本 JSON。给 list_resources 传入 {"review":true} 获取当前授权范围内的高风险和推断动作。describe_resource 返回动作 classification。检查 inferred 动作，涉及写入时不要依赖 HTTP 方法猜测。只读业务工具 workflow.compare_submissions 需要 previousInstanceId 和 currentInstanceId。先核对本人有两版及业务单据权限。禁止跨单、跨组织、猜测隐藏金额或按名称配对行。测试无 scope、撤权、未参与、错误版本和重复请求。开发 MCP 的 run_checks 仅在受信任的工作区授权后使用。
+
+## 安装和送审
+写入后先调用 preview_install，再从 server 运行 pnpm jim install spec.json。核对摘要及三个登记文件后，才用相同参数加 --apply <digest>。--requires area/item 声明其他已安装组件，--disable 停用且保留数据。重建前后端再重启。数据库迁移、菜单同步和授权独立确认。
+
+业务 MCP 只在用户明确要求时连接。先检查 tools/list。workflow.preview_submission 只读预览，workflow.request_submission 需要用户先核对版本、流程和摘要。相同 requestId 只用于重试同一请求。确认链接交给确认人，禁止替用户点击。operation_status 反映操作执行结果，业务审批进度另查。见 `server/src/scripts/review-assistant.ts`。模型只能读取经批准的字段白名单，不能接触 OAuth 令牌、决定工具名或收件人。模型故障或版本变化时停止。
