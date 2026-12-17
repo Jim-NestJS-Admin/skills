@@ -48,3 +48,7 @@ Expect the assistant to identify the existing `purchasing/supplier` module, pres
 Reference revisions are [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58). Some features may still be on review branches. Each skill is independently installable. Local discovery and project-level copying for Codex were tested. Other clients still need verification.
 
 With Python 3 and PyYAML, run `python tests/check.py`. If server and admin are sibling checkouts, run `python tests/check.py --workspace ..` to check referenced source paths. Neither check accesses a database or evaluates model behavior.
+
+## Verify a request with line items
+
+Start with the [supply request](skills/jim-approval/references/supply.json). Ask $jim-crud for a preview, $jim-approval to check self-approval protection and amount write-back, and $jim-mcp to report missing evidence with project_doctor. Reserve the CLI --live flag for a local development environment.

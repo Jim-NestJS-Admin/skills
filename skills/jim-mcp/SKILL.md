@@ -26,3 +26,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 可选 evidence（CLI 用 `--evidence evidence.json`）只传同一租户的 migrations 迁移类名、components 菜单组件键、permissions 申请人权限码、publishedSources 已发布单据来源四个字符串数组。未提供时 runtime 为 null，勿把静态结果当成运行验收。拒绝提交真实授权材料。
 
 对照 `inspect_module` / `audit_module` 和 CLI `plan` / `audit` 的 `document.localeKeys`、`sharedLabels`、`displayFields`、`submissionHistory`。让使用者看懂哪些业务字段需补译、哪些系统列可复用。交付前实际验证驳回重提后的两个实例及非参与人隔离，静态结果不能替代验收。
+
+## 项目体检
+
+通过 jim://codegen/examples/supply 和 get_development_guide 读取主子审批示例。调用 project_doctor({spec,grants,evidence}) 复用离线诊断。只传规格、套餐权限码和 migrations、components、permissions、publishedSources 四项字符串数组。不可发送账号、连接串、密钥、单据或 .env。缺证据时报告缺项，勿补造通过结果。本地 CLI 可额外检查 Git 和显式 --live 本机连接。
