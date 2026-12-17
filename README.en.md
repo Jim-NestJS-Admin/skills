@@ -1,20 +1,19 @@
 # Jim NestJS Admin Skills
 
-[简体中文](README.md)
+[简体中文](README.md) · [MIT License](LICENSE)
 
 Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with **jim-crud** and **jim-approval** to preview a change before writing any files. The skill instructions are in Chinese.
 
 ## Install in a project
 
-You need Node.js, Git and read access to this repository. From the directory containing server and admin, clone the skills into a sibling directory. Use the [Skills CLI](https://github.com/vercel-labs/skills) to list the catalog and copy two skills into the current Codex project.
+With Node.js and Git installed, open the directory containing server and admin. Use the [Skills CLI](https://github.com/vercel-labs/skills) to list skills from the public repository and copy two into the current Codex project.
 
 ```sh
-git clone https://github.com/Jim-NestJS-Admin/skills.git ../jim-skills
-npx skills@1.11.0 add ../jim-skills --list
-npx skills@1.11.0 add ../jim-skills --skill jim-crud jim-approval --agent codex --copy
+npx skills@1.11.0 add Jim-NestJS-Admin/skills --list
+npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --agent codex --copy
 ```
 
-If you already have a checkout, skip cloning and use its path. Check for bundled copies in server before installing a skill with the same name. Keep one source per skill. Reinstall to update copied files. Installation does not start MCP, provision databases or grant write access.
+If you already have a checkout, replace `Jim-NestJS-Admin/skills` with its local path. Check for bundled copies in server before installing a skill with the same name. Keep one source per skill. Reinstall to update copied files. Installation does not start MCP, provision databases or grant write access.
 
 ## Try supplier onboarding
 

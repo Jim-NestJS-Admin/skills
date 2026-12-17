@@ -1,20 +1,19 @@
 # Jim NestJS Admin Skills
 
-[English](README.en.md)
+[English](README.en.md) · [MIT 许可证](LICENSE)
 
 给使用 Jim NestJS Admin 开发业务的 AI 助手提供项目约定、源码入口和验收步骤。第一次使用建议先装 **jim-crud** 和 **jim-approval**，从一次只读预览开始。
 
 ## 安装到当前项目
 
-需要 Node.js、Git 和仓库读取权限。进入同时包含 server 和 admin 的工作目录。以下示例把技能仓库克隆到相邻目录，用 [Skills CLI](https://github.com/vercel-labs/skills) 查看清单，再为 Codex 安装两项技能。
+准备好 Node.js 和 Git，进入同时包含 server 和 admin 的工作目录。用 [Skills CLI](https://github.com/vercel-labs/skills) 直接查看公开仓库中的技能，再为当前 Codex 项目安装两项技能。
 
 ```sh
-git clone https://github.com/Jim-NestJS-Admin/skills.git ../jim-skills
-npx skills@1.11.0 add ../jim-skills --list
-npx skills@1.11.0 add ../jim-skills --skill jim-crud jim-approval --agent codex --copy
+npx skills@1.11.0 add Jim-NestJS-Admin/skills --list
+npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --agent codex --copy
 ```
 
-已有本地副本时跳过克隆，用实际路径替换 `../jim-skills`。如果 server 下已有同名技能，先比对并保留一个来源，避免使用旧版。复制安装后，更新仓库不会自动更新项目副本，需重新安装。安装技能不会自动启动 MCP、创建数据库或授予写权限。
+已有本地副本时，可以用本地路径替换 `Jim-NestJS-Admin/skills`。如果 server 下已有同名技能，先比对并保留一个来源，避免使用旧版。复制安装后，更新仓库不会自动更新项目副本，需重新安装。安装技能不会自动启动 MCP、创建数据库或授予写权限。
 
 ## 试一次供应商准入
 
