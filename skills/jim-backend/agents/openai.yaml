@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 后端接口"
+  short_description: "沿用租户上下文、业务事务和幂等约定扩展 NestJS 接口"
+  default_prompt: "使用 $jim-backend 给供应商增加一个停用动作，先检查有没有可复用的更新能力。"

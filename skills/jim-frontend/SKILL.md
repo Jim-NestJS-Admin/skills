@@ -1,0 +1,19 @@
+---
+name: jim-frontend
+description: 修改 Jim NestJS Admin 已有 Vue 3 页面、PlusForm 表单、虚拟表格、工具栏、详情、左右分栏或国际化时使用。
+---
+
+# Jim 前端页面
+
+先读 `admin/src/components/Crud/README.md` 和 `admin/src/components/Crud/types.ts`，找到同资源的页面、端口及生成接口。先判断问题来自 Schema、通用组件还是页面插槽，避免单页例外改变所有列表。
+
+## 修改入口
+
+- 列表与详情优先复用 CrudPage、CrudRecordDetails 和字典显示组件。新增与编辑沿用 PlusForm。预校验通过 CrudPort.validate 返回字段消息，编辑器失败保留草稿和子表，列表错误留在列表区。
+- 资源或 pageKey 改变时用 Vue 的 key 重新挂载，检查旧请求晚返回不会覆盖新数据。左右分栏给表格父容器确定高度及 `min-height: 0`。检查 `admin/src/components/Crud/CrudVirtualTable.vue` 的独立渲染路径，普通表插槽未必影响虚拟表。
+- 复用项目工具栏。搜索放在筛选项末尾，高级查询靠刷新，批量动作在新增区展示选中数。按既有权限处理操作，隐藏或脱敏字段不从原始对象补值。
+- 同步 `admin/locales/zh-CN.yaml`、`admin/locales/en.yaml` 或页面现有双语资源。表单标签置顶，检查英文长文本。
+
+## 验收
+
+运行相关的 `admin/test/crud-layout.browser.mjs` 或 `admin/test/crud-rank.browser.mjs`。覆盖 390px、桌面、切换左树、滚动后打开行菜单、取消操作及权限变化。确认弹层仍指向正确的记录 ID。

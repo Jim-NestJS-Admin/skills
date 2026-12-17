@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 前端页面"
+  short_description: "复用现有 Vue 表单和 CRUD，兼顾虚拟列表、分栏与中英文"
+  default_prompt: "使用 $jim-frontend 调整供应商列表的筛选与详情，保持窄屏和英文可用。"

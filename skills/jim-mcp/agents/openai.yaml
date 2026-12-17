@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim MCP 开发与接入"
+  short_description: "区分本地代码生成与业务授权，验证 MCP 工具发现和权限收回"
+  default_prompt: "使用 $jim-mcp 检查本地代码生成工具能否预览供应商模块，禁止写入。"

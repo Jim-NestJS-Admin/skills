@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 安全加固"
+  short_description: "核对 Jim 的接口、敏感字段、外部请求与依赖告警修复证据"
+  default_prompt: "使用 $jim-security 只读检查供应商电话会不会出现在导出、日志或审批快照中。"

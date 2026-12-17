@@ -1,0 +1,51 @@
+# Jim NestJS Admin Skills
+
+[简体中文](README.md)
+
+Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with **jim-crud** and **jim-approval** to preview a change before writing any files. The skill instructions are in Chinese.
+
+## Install in a project
+
+You need Node.js, Git and read access to this repository. From the directory containing server and admin, clone the skills into a sibling directory. Use the [Skills CLI](https://github.com/vercel-labs/skills) to list the catalog and copy two skills into the current Codex project.
+
+```sh
+git clone https://github.com/Jim-NestJS-Admin/skills.git ../jim-skills
+npx skills@1.11.0 add ../jim-skills --list
+npx skills@1.11.0 add ../jim-skills --skill jim-crud jim-approval --agent codex --copy
+```
+
+If you already have a checkout, skip cloning and use its path. Check for bundled copies in server before installing a skill with the same name. Keep one source per skill. Reinstall to update copied files. Installation does not start MCP, provision databases or grant write access.
+
+## Try supplier onboarding
+
+Ask your assistant to handle these requests separately.
+
+> Use $jim-crud to check for an existing supplier module. Mask contact numbers for regular users. Preview the changes without writing files.
+
+> Use $jim-approval to review supplier submissions. Include only the name in the snapshot. Explain how to prevent stale submissions and list the tests.
+
+Expect the assistant to identify the existing `purchasing/supplier` module, preserve custom code and distinguish document access, submission and workflow permissions. Check the branch if the example is absent. Compare the plan with `pnpm jim plan supplier --approval` in a built server checkout.
+
+## Select a skill
+
+| Skill | Task |
+| --- | --- |
+| [jim-project](skills/jim-project/SKILL.md) | Plan a new project and resolve module dependencies |
+| [jim-crud](skills/jim-crud/SKILL.md) | Plan and preview a CRUD module |
+| [jim-backend](skills/jim-backend/SKILL.md) | Extend an existing NestJS service or API |
+| [jim-frontend](skills/jim-frontend/SKILL.md) | Adapt Vue forms, lists and details |
+| [jim-permission](skills/jim-permission/SKILL.md) | Trace menu, data and field permissions |
+| [jim-approval](skills/jim-approval/SKILL.md) | Connect an existing document to approval and write-back |
+| [jim-workflow](skills/jim-workflow/SKILL.md) | Change approval rules, hooks and task transitions |
+| [jim-cms](skills/jim-cms/SKILL.md) | Model multilingual content and site navigation |
+| [jim-member](skills/jim-member/SKILL.md) | Handle member sign-in and device sessions |
+| [jim-mcp](skills/jim-mcp/SKILL.md) | Choose and test development or business MCP |
+| [jim-testing](skills/jim-testing/SKILL.md) | Select and run isolated regression checks |
+| [jim-security](skills/jim-security/SKILL.md) | Review and harden data handling and dependencies |
+| [jim-code-review](skills/jim-code-review/SKILL.md) | Review a proposed change across repositories |
+
+## Compatibility and maintenance
+
+Reference revisions are [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58). Some features may still be on review branches. Each skill is independently installable. Local discovery and project-level copying for Codex were tested. Other clients still need verification.
+
+With Python 3 and PyYAML, run `python tests/check.py`. If server and admin are sibling checkouts, run `python tests/check.py --workspace ..` to check referenced source paths. Neither check accesses a database or evaluates model behavior.

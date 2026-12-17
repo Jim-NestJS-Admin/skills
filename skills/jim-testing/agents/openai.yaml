@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 测试与验收"
+  short_description: "按改动选择契约、隔离库、浏览器和文档检查并说明验收边界"
+  default_prompt: "使用 $jim-testing 给供应商送审改动制定回归方案，先列出哪些测试会写数据。"

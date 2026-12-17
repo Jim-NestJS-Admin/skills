@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 会员与设备"
+  short_description: "检查会员入口与站点归属，验证网站、应用和单设备会话隔离"
+  default_prompt: "使用 $jim-member 为会员应用退出后网站会话仍有效设计隔离测试。"

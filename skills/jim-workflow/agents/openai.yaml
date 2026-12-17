@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 工作流规则"
+  short_description: "核对审批节点与实例轮次，扩展钩子、收回和并行退回规则"
+  default_prompt: "使用 $jim-workflow 检查同意必须填意见的节点配置，并设计回滚测试。"

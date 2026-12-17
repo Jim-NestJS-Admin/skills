@@ -1,0 +1,23 @@
+---
+name: jim-project
+description: 在 Jim NestJS Admin 中选择示例模块、检查项目版本或用 jim CLI 初始化前后端。
+---
+
+# Jim 项目初始化
+
+先定位同级的 `server`、`admin` 和各自的项目约定。检查 `server/package.json` 的 jim 脚本与 `server/src/scripts/jim.ts`。若当前版本缺少命令，说明分支差异，别切换分支或直接调用陌生的全局同名工具。
+
+## 从模板创建新项目
+
+在 server 目录确认依赖已按锁文件安装，构建后执行只读检查。已有业务项目要改模块时跳过 init，先调查迁移、菜单和未结束的审批实例。
+
+```sh
+pnpm build
+pnpm jim doctor
+pnpm jim init ../demo --modules supplier,member
+```
+
+- doctor 检查仓库和工具状态，不证明数据库可连接。核对两个仓库提交及 git status，包括未跟踪文件。模板从 Git 索引读取，别替用户暂存改动。
+- 预览应含 supplier、member 和自动加入的 cms。order 单独选择。省略模块列表会关闭这四个可选模块，源码、全量类型和公共迁移仍保留。
+- 只要求预览就返回版本、启用模块、依赖和目标目录。获准实际创建后，对同一命令追加 `--apply`。父目录必须存在，目标须全新。失败后检查残留，不删除已有目录重试。
+- 核对新目录的 `jim-project.json`、`server/src/examples.ts` 与两个项目锁文件。检查没有复制环境凭据和 Git 历史。后续配置独立数据库、菜单和初始化账号需另行授权。

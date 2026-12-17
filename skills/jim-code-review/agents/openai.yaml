@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 变更审查"
+  short_description: "按跨仓差异核对迁移与接口兼容，给出可复现的风险和修复建议"
+  default_prompt: "使用 $jim-code-review 只审查当前分支和 main 的差异，优先找权限与升级风险。"

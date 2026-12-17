@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 权限排查"
+  short_description: "从套餐和菜单追到数据范围与字段策略，定位普通用户访问问题"
+  default_prompt: "使用 $jim-permission 排查为什么普通用户能看到供应商菜单，却查询不到记录。"

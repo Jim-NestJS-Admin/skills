@@ -1,0 +1,51 @@
+# Jim NestJS Admin Skills
+
+[English](README.en.md)
+
+给使用 Jim NestJS Admin 开发业务的 AI 助手提供项目约定、源码入口和验收步骤。第一次使用建议先装 **jim-crud** 和 **jim-approval**，从一次只读预览开始。
+
+## 安装到当前项目
+
+需要 Node.js、Git 和仓库读取权限。进入同时包含 server 和 admin 的工作目录。以下示例把技能仓库克隆到相邻目录，用 [Skills CLI](https://github.com/vercel-labs/skills) 查看清单，再为 Codex 安装两项技能。
+
+```sh
+git clone https://github.com/Jim-NestJS-Admin/skills.git ../jim-skills
+npx skills@1.11.0 add ../jim-skills --list
+npx skills@1.11.0 add ../jim-skills --skill jim-crud jim-approval --agent codex --copy
+```
+
+已有本地副本时跳过克隆，用实际路径替换 `../jim-skills`。如果 server 下已有同名技能，先比对并保留一个来源，避免使用旧版。复制安装后，更新仓库不会自动更新项目副本，需重新安装。安装技能不会自动启动 MCP、创建数据库或授予写权限。
+
+## 试一次供应商准入
+
+在 AI 客户端打开项目后，分两次提问。
+
+> 使用 $jim-crud 检查当前项目是否已有供应商模块。普通用户的联系电话需要脱敏，只给出变更预览，不写文件。
+
+> 使用 $jim-approval 检查供应商送审。只让名称进入审批快照，说明如何阻止旧版本重复送审，并列出测试。
+
+预期先识别已有的 `purchasing/supplier`，避开覆盖定制代码。然后区分详情权限、送审权限与发起流程权限。若当前版本缺少示例，先核对分支。可在已构建的 server 目录运行 `pnpm jim plan supplier --approval` 对照计划。
+
+## 按任务选择
+
+| 技能 | 示例需求 |
+| --- | --- |
+| [jim-project](skills/jim-project/SKILL.md) | 规划一个只启用会员和供应商的项目，只预览，不写入。 |
+| [jim-crud](skills/jim-crud/SKILL.md) | 为供应商生成模块计划，说明权限和冲突，先别写入。 |
+| [jim-backend](skills/jim-backend/SKILL.md) | 给供应商增加一个停用动作，先检查有没有可复用的更新能力。 |
+| [jim-frontend](skills/jim-frontend/SKILL.md) | 调整供应商列表的筛选与详情，保持窄屏和英文可用。 |
+| [jim-permission](skills/jim-permission/SKILL.md) | 排查为什么普通用户能看到供应商菜单，却查询不到记录。 |
+| [jim-approval](skills/jim-approval/SKILL.md) | 给已有供应商接入审批，只有名称能进入快照，先列出改动。 |
+| [jim-workflow](skills/jim-workflow/SKILL.md) | 检查同意必须填意见的节点配置，并设计回滚测试。 |
+| [jim-cms](skills/jim-cms/SKILL.md) | 设计两个网站共用 FAQ 模型、各自维护中英文内容的方案。 |
+| [jim-member](skills/jim-member/SKILL.md) | 为会员应用退出后网站会话仍有效设计隔离测试。 |
+| [jim-mcp](skills/jim-mcp/SKILL.md) | 检查本地代码生成工具能否预览供应商模块，禁止写入。 |
+| [jim-testing](skills/jim-testing/SKILL.md) | 给供应商送审改动制定回归方案，先列出哪些测试会写数据。 |
+| [jim-security](skills/jim-security/SKILL.md) | 只读检查供应商电话会不会出现在导出、日志或审批快照中。 |
+| [jim-code-review](skills/jim-code-review/SKILL.md) | 只审查当前分支和 main 的差异，优先找权限与升级风险。 |
+
+## 适用版本与维护
+
+源码对照版本为 [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58)。分支功能在合并前可能尚未进入主线。每项技能可单独安装，正文使用中文。已实测 CLI 本地发现与 Codex 项目级复制，其他客户端需单独验收。
+
+维护者可在具备 Python 3 和 PyYAML 的环境运行 `python tests/check.py`。若相邻目录有对应版本的 server 和 admin，再运行 `python tests/check.py --workspace ..` 检查引用的源码入口。这些检查不访问数据库、不验证外部模型生成质量。

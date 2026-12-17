@@ -1,0 +1,18 @@
+---
+name: jim-testing
+description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔离库端到端、浏览器回归与契约检查。
+---
+
+# Jim 测试与验收
+
+先读取目标仓库 package.json 和 CI 工作流。按改动挑选专项用例，交付前执行项目要求的完整检查。对无法运行的外部服务或浏览器说明缺少的前置条件。
+
+## 分层验证
+
+- server 和 admin 各自运行 `pnpm lint`、`pnpm typecheck`、`pnpm format:check`、`pnpm test`、`pnpm build`。前端构建后再跑 `pnpm smoke:production`。
+- 接口变动核对 server 的 `pnpm openapi:export` 差异，再从 admin 跑 `pnpm gen:api:check` 和 `pnpm gen:crud-schema:check`。导出会写文件，只读审查可在隔离副本做。
+- **端到端测试会清空测试库**。先查看 `server/test/support/test-database.ts`，确认 DB_HOST 与 DB_TEST_NAME 指向本次独占、允许清空且以 _test 结尾的隔离库。不确定就跳过并说明，不凭后缀推断安全，不在同一库并行跑多套。确认后在 server 运行 `pnpm test:e2e`。
+- 阅读 `admin/test/local-browser.mjs` 的 Playwright 与浏览器要求。示例在 admin 运行 `node test/supplier.browser.mjs`，覆盖中文桌面与英文窄屏。共用端口的脚本串行执行。隔离页只验证交互，真实持久化要另验。
+- 开发文档仓库可用时，同步中英文，运行 `npm run check:api` 和 `npm run build`，不自动部署。
+
+按实际执行记录命令、环境、通过数、跳过原因与待验证风险。失败要保留首个有效错误，避免仅重跑到偶然通过。

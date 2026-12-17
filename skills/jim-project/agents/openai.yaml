@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 项目初始化"
+  short_description: "检查双仓状态，规划可选模块依赖并预览新项目的初始化结果"
+  default_prompt: "使用 $jim-project 规划一个只启用会员和供应商的项目，只预览，不写入。"

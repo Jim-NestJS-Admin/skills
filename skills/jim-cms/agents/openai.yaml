@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jim 多语言内容"
+  short_description: "按站点和语言设计内容、导航、发布及缺失翻译的回退验证"
+  default_prompt: "使用 $jim-cms 设计两个网站共用 FAQ 模型、各自维护中英文内容的方案。"
