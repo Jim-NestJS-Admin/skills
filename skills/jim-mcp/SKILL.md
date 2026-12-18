@@ -43,3 +43,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 统计与受控复核
 
 先用 permission.explain 检查当前账号动作，不能代替逐行鉴权。允许的普通列表可用 data.aggregate 按可见字段统计，禁止反推隐藏值。workflow.analyze_bottlenecks 只统计本人，不推断部门表现。可信宿主参考 `server/src/scripts/review-workflow.ts`，用 pnpm jim workflow policy.json 离线校验。条件不符或存在疑点时先暂停，传输重试复用 requestId，禁止模型直接确认。
+
+## 工作流配置预检
+
+向本地开发 MCP 的 `check_workflow` 提供 designer 和必要的 fields、delegable。命令行可用 `pnpm jim workflow-check flow.json`。两者复用服务端流程结构解析器，检查认领池、字段重审与通知渠道，不读取真实单据或发布定义。有效结果仍需联调，不把它当作成员可用或已授权的证明。认领和交接是高风险写操作，必须先确认具体任务、办理人和交接原因，复用同一请求的幂等键。
