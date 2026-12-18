@@ -54,3 +54,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 从 [物资领用示例](skills/jim-approval/references/supply.json) 开始。让 $jim-crud 预览主子表，$jim-approval 核对禁止自审和金额回写，$jim-mcp 用 project_doctor 列出缺失证据。CLI 的 --live 仅用于本机开发环境。
 
 升级已有模块时先看 jim-crud 的 plan_upgrade 和文件复检。通过 jim-mcp 查询本人可见统计或配置有条件的送审复核。jim-testing 覆盖隔离环境退出检查。
+
+### 模块生命周期与事务
+
+先用 jim-project 核对保留列表和归档影响。jim-mcp 使用开发工具 `discover_modules`、`preview_profile`、`preview_install` 和 `plan_composition` 只读预览。用 jim-testing 在授权隔离库检查权限、同键重放、回滚和恢复。业务写入由可信后台任务执行。

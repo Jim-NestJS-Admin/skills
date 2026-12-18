@@ -36,6 +36,13 @@ pnpm jim init ../demo --modules supplier,member
 
 先查手工导入、路由及迁移。只对无别名、独立静态行的生成模块用 preview_install 的 adopt 或 `pnpm jim install spec.json --adopt`。核对 6 份文件，遇条件导入、别名、其他引用或摘要变化即停下复核。optional 仅排序已启用依赖，缺失时报告 available=false。服务按 Nest 可选注入处理缺失，不能靠前端隐藏越过鉴权。
 
+### 裁剪、归档和编排
+
+- 在 server 运行 `pnpm jim profile`，再用完整保留列表 `pnpm jim profile member,file` 或 `none` 预览。开发 MCP 用 preview_profile。核对 added、disabled 和 digest，经确认后在相同 CLI 命令追加 --apply 摘要。保留内部存储和迁移。裁剪文件接口会影响上传。
+- 生成模块先 --disable，再 --uninstall，每步重新预览。卸载写归档标记，批准后迁移、重建、menus:local，复查旧菜单 ID 及角色。恢复用原规格重新 install 和同步菜单。
+- `pnpm jim compose plan.json` 和 plan_composition 只检查计划。例如 `{"name":"receive","mode":"saga","steps":[{"action":"purchase.post","compensate":"purchase.reverse"},{"action":"stock.add","compensate":"stock.remove","retries":1,"timeoutMs":5000,"when":{"field":"approved","equals":true}}]}`。条件仅对当前步骤生效。整单授权与已审批状态在宿主内复核。atomic 同库模式不写 compensate。
+- 可信宿主导入 `server/src/core/composition/runner.ts` 的 CompositionModule，在已验证的 system 上下文注入 CompositionRunner，按 `run(plan, key, input, actions, command)` 执行。actions 为代码注册的 Map，每项 permission 和 execute({manager,input,key,signal})。领域服务仅使用当前事务和数据权限，不发外部消息。禁止将 plan 或 actions 暴露给业务 MCP 或浏览器。临时错误抛 RetryStep，paused 后用原键原输入 resume 或 cancel。优先实测重复请求、越权、断点及补偿。
+
 ### 模块发现与启停
 
 先运行 `pnpm jim discover` 或调用 discover_modules，只读核对 `server/src/scripts/plugin-discovery.ts`。以生成的菜单为入口，同目录同名 .plugin.json 可声明 version 1、requires、optional、gates 和 dictionaries。规则见 `server/src/core/plugin-contract.ts`。离线发现不证明已上线。首次安装或接口变化后，先在 server 执行 `pnpm openapi:export`，再在相邻 admin 执行 `pnpm gen:api`，确认生成页调用的操作已登记。必选依赖先登记、先启用。可选依赖只影响声明的按钮。预览核对 blockedPermissions、下游影响和最新摘要。生成、应用登记、迁移、同步菜单及授权逐项确认。重建重启后在代码生成的模块清单复核，避免把独立注册模块重复登记。

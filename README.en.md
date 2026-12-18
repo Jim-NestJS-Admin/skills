@@ -54,3 +54,7 @@ With Python 3 and PyYAML, run `python tests/check.py`. If server and admin are s
 Start with the [supply request](skills/jim-approval/references/supply.json). Ask $jim-crud for a preview, $jim-approval to check self-approval protection and amount write-back, and $jim-mcp to report missing evidence with project_doctor. Reserve the CLI --live flag for a local development environment.
 
 Use jim-crud for plan_upgrade and file verification, jim-mcp for scoped analytics and conditional submission reviews, and jim-testing to close temporary services after isolated checks.
+
+### Module lifecycle and transactions
+
+Use jim-project to check the keep list and archival impact. In jim-mcp, preview with the development tools `discover_modules`, `preview_profile`, `preview_install` and `plan_composition`. Follow jim-testing to verify permissions, idempotent replay, rollback and recovery in an approved isolated database. Only trusted server jobs execute business writes.
