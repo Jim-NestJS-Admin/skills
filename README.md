@@ -68,3 +68,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 ### 安装前先诊断
 
 使用开发 MCP 的 `diagnose_delivery` 或 server 的 `pnpm jim delivery` 找到环境、契约和登记缺项。让开发者核对摘要，再分别确认源码登记和本机迁移。编排运维只能申请恢复，验收时核对本人恢复与跨账号拒绝。
+
+## 从接入到验收
+
+首次连接开发 MCP 先调用 `inspect_readiness`，离线等价命令是 server 构建后的 `pnpm jim readiness`。按 blockers 排查，再执行 inspect_module、preview_spec 和人工差异审查。项目初始化和源码回退见 jim-project，双因素与 SSO 见 jim-security，构建与回环基准见 jim-testing。
