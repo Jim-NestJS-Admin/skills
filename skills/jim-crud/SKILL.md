@@ -42,6 +42,8 @@ description: 在 Jim NestJS Admin 中从需求或已有表设计、预览、生�
 
 ## 查询、表格和详情
 
+生成页面继承 CrudPage 或 ReviewCrudPage。按 plan 的 rowActions 约定用 extraRowActions 追加、rowActions 替换。返回 CrudRowAction[]，key 唯一，label 使用语言包，permission 用生成权限，visible 控制行状态，disabled 保留位置，onClick 绑定当前行。详情优先，业务主操作用 placement: primary，低频用 more，danger 置底并在回调内确认。不要硬编码宽度或拼菜单。检查中英文、只读、虚拟滚动、窄栏与空菜单。
+
 优先复用 Crud 目录中的 useCrudQuery、useCrudTable、useCrudDetails。重置查询保留左侧树范围，隐藏和脱敏字段不进入快捷过滤，详情按 readCell 决定可见性。验证常规表与虚拟表的列宽、排序和窄屏操作。生成向导的 useSpecDelivery 在指纹变化后清除覆盖选择，写入前逐项核对。
 
 ## Excel 批量新增
