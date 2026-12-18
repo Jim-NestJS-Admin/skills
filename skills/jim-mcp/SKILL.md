@@ -47,3 +47,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 工作流配置预检
 
 向本地开发 MCP 的 `check_workflow` 提供 designer 和必要的 fields、delegable。命令行可用 `pnpm jim workflow-check flow.json`。两者复用服务端流程结构解析器，检查认领池、字段重审与通知渠道，不读取真实单据或发布定义。有效结果仍需联调，不把它当作成员可用或已授权的证明。认领和交接是高风险写操作，必须先确认具体任务、办理人和交接原因，复用同一请求的幂等键。
+
+## 只读跨模块流程
+
+用普通租户验证 PKCE、get 的字段投影、本人范围和撤权后的 401。退出 SSO 应用并不撤销 MCP。先以 plan_pipeline 或 `pnpm jim pipeline plan.json` 检查步骤，只从已授权字段传递标量。执行由可信宿主绑定会话，入口 `server/src/scripts/mcp-pipeline.ts`。恢复前核对 runId、身份、计划和 status 返回的版本，重新走原业务 MCP。遇授权撤销、字段变化或版本冲突停止，不自行跳过暂停点。不要将密钥、令牌、业务行交给开发 MCP。
