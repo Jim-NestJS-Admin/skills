@@ -64,3 +64,7 @@ pnpm jim init ../demo --modules supplier,member
 - 先运行 `pnpm jim readiness`。新目录需要随机配置时预览 `pnpm jim init ../new-app --setup`。获准后加 --apply。仅检查配置文件是否生成，禁止读取或转发密码。使用独立 Compose 项目、卷和端口，不自动执行迁移。
 - 比较规格可加 `--from 1.0.0 --to 1.1.0`。minimumBump 为最低正式版本增幅。出现 review_schema_first 先核查备份、旧代码兼容性和向前修复方案。
 - 只有干净开发分支单模块独立提交可用 `pnpm jim rollback <完整HEAD>`，admin 加 --admin。逐项核对文件和摘要，写入另需授权。追加 --apply 与摘要只产生工作区补丁。迁移、跨模块或合并提交停下人工处理。
+
+## 核对装配
+
+`pnpm jim readiness --check` 返回非零时读取 blockers。assembly.state 为 drift 时只预览 jim sync，核对受影响模块和依赖。invalid 时先检查项目并列目录、声明和依赖环。aligned 后仍要在获准环境重建、同步菜单和重启。停用、归档、恢复时各核对路由、按钮、权限和模块字典。
