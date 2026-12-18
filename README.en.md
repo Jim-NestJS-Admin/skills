@@ -62,3 +62,5 @@ Use jim-project to check the keep list and archival impact. In jim-mcp, preview 
 ### Shipping multiple modules
 
 Build server and preview the registry, dictionary and permission changes for `*.jim.json` with the development MCP tool `preview_module_sync` or `pnpm jim sync`. After approval, apply the digest with the CLI and run `pnpm jim sync --check`. Inspect the parallel batches with `plan_composition`, then verify pause and recovery in **Task Center → Orchestration**. Report offline checks separately from observed business results.
+
+New previews include a .jim.json declaration. Simulate a target with preview_module_sync, then review direct changes and dependents. Review the declaration, registry and rollout separately. Pass policy to plan_composition to check mandatory steps. Verify recovery in the orchestration history.
