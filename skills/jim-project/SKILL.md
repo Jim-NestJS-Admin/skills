@@ -35,3 +35,7 @@ pnpm jim init ../demo --modules supplier,member
 ## 接管旧模块
 
 先查手工导入、路由及迁移。只对无别名、独立静态行的生成模块用 preview_install 的 adopt 或 `pnpm jim install spec.json --adopt`。核对 6 份文件，遇条件导入、别名、其他引用或摘要变化即停下复核。optional 仅排序已启用依赖，缺失时报告 available=false。服务按 Nest 可选注入处理缺失，不能靠前端隐藏越过鉴权。
+
+### 模块发现与启停
+
+先运行 `pnpm jim discover` 或调用 discover_modules，只读核对 `server/src/scripts/plugin-discovery.ts`。以生成的菜单为入口，同目录同名 .plugin.json 可声明 version 1、requires、optional、gates 和 dictionaries。规则见 `server/src/core/plugin-contract.ts`。离线发现不证明已上线。首次安装或接口变化后，先在 server 执行 `pnpm openapi:export`，再在相邻 admin 执行 `pnpm gen:api`，确认生成页调用的操作已登记。必选依赖先登记、先启用。可选依赖只影响声明的按钮。预览核对 blockedPermissions、下游影响和最新摘要。生成、应用登记、迁移、同步菜单及授权逐项确认。重建重启后在代码生成的模块清单复核，避免把独立注册模块重复登记。
