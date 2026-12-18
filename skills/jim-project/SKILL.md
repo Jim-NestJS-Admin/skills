@@ -58,3 +58,9 @@ pnpm jim init ../demo --modules supplier,member
 ### 安装与本机验证
 
 构建后先运行 `pnpm jim delivery`。核对 changes、affected、blocked 和 files。undeclared 仅说明旧模块缺声明，不得自动删除或接管。获准后用 `pnpm jim delivery --apply <digest>` 登记，重新读取摘要。只在明确获准的本机开发库执行 `pnpm jim delivery --local <新摘要>`，这一步会编译、执行待办迁移和同步菜单。重新生成契约和 CRUD 元数据，重启后验证实际菜单和按钮。静态检查通过不能代替这些证据。
+
+## 初始化与回退的边界
+
+- 先运行 `pnpm jim readiness`。新目录需要随机配置时预览 `pnpm jim init ../new-app --setup`。获准后加 --apply。仅检查配置文件是否生成，禁止读取或转发密码。使用独立 Compose 项目、卷和端口，不自动执行迁移。
+- 比较规格可加 `--from 1.0.0 --to 1.1.0`。minimumBump 为最低正式版本增幅。出现 review_schema_first 先核查备份、旧代码兼容性和向前修复方案。
+- 只有干净开发分支单模块独立提交可用 `pnpm jim rollback <完整HEAD>`，admin 加 --admin。逐项核对文件和摘要，写入另需授权。追加 --apply 与摘要只产生工作区补丁。迁移、跨模块或合并提交停下人工处理。

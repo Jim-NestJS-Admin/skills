@@ -68,3 +68,7 @@ New previews include a .jim.json declaration. Simulate a target with preview_mod
 ### Diagnose before installation
 
 Call the development MCP tool `diagnose_delivery` or run `pnpm jim delivery` in server. Review environment, contract and registry findings with the developer. Get separate approvals for registry writes and local migrations. Test both owner recovery and denial for a second account.
+
+## From connection to acceptance
+
+Call `inspect_readiness` on the development MCP server first, or build server and run `pnpm jim readiness`. Resolve blockers before inspect_module, preview_spec and human diff review. See jim-project for setup and rollback, jim-security for TOTP and SSO, and jim-testing for build and loopback checks.

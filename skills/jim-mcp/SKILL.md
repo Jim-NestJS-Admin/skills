@@ -66,3 +66,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ### 项目诊断
 
 先在 server 工作目录调用 `diagnose_delivery`，参数为 `{}`。按 checks 的 hint 定位依赖、环境、声明和接口契约缺项。用 preview_module_sync 复核权限增减，旧模块先走 preview_install。只提交问题代码、必要的模块标识和建议，不读取或发送凭证。runtimeVerified 为 false 时注明尚缺实机证据。设计器导出的 plan 和 policy 交给 plan_composition 验证，宿主仍要固定必经步骤。
+
+## 新项目第一步
+
+开发 MCP 调用 `inspect_readiness`，参数为空对象。仅报告首个 blocker 和 next，修复后再查。runtimeVerified 为 false 时不得声称业务可用。不支持时用 server 的 `pnpm jim readiness`，或旧版 project_doctor。升级用 plan_upgrade 的 versions.from 与 versions.to，两者成对传入。回退、环境写入和压测只走获准的本地 CLI。
