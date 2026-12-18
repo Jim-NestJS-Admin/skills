@@ -39,3 +39,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 写入后先调用 preview_install，再从 server 运行 pnpm jim install spec.json。核对摘要及三个登记文件后，才用相同参数加 --apply <digest>。--requires area/item 声明其他已安装组件，--disable 停用且保留数据。重建前后端再重启。数据库迁移、菜单同步和授权独立确认。
 
 业务 MCP 只在用户明确要求时连接。先检查 tools/list。workflow.preview_submission 只读预览，workflow.request_submission 需要用户先核对版本、流程和摘要。相同 requestId 只用于重试同一请求。确认链接交给确认人，禁止替用户点击。operation_status 反映操作执行结果，业务审批进度另查。见 `server/src/scripts/review-assistant.ts`。模型只能读取经批准的字段白名单，不能接触 OAuth 令牌、决定工具名或收件人。模型故障或版本变化时停止。
+
+## 统计与受控复核
+
+先用 permission.explain 检查当前账号动作，不能代替逐行鉴权。允许的普通列表可用 data.aggregate 按可见字段统计，禁止反推隐藏值。workflow.analyze_bottlenecks 只统计本人，不推断部门表现。可信宿主参考 `server/src/scripts/review-workflow.ts`，用 pnpm jim workflow policy.json 离线校验。条件不符或存在疑点时先暂停，传输重试复用 requestId，禁止模型直接确认。

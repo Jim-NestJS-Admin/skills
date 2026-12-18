@@ -52,3 +52,5 @@ With Python 3 and PyYAML, run `python tests/check.py`. If server and admin are s
 ## Verify a request with line items
 
 Start with the [supply request](skills/jim-approval/references/supply.json). Ask $jim-crud for a preview, $jim-approval to check self-approval protection and amount write-back, and $jim-mcp to report missing evidence with project_doctor. Reserve the CLI --live flag for a local development environment.
+
+Use jim-crud for plan_upgrade and file verification, jim-mcp for scoped analytics and conditional submission reviews, and jim-testing to close temporary services after isolated checks.
