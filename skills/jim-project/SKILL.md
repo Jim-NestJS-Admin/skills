@@ -46,3 +46,8 @@ pnpm jim init ../demo --modules supplier,member
 ### 模块发现与启停
 
 先运行 `pnpm jim discover` 或调用 discover_modules，只读核对 `server/src/scripts/plugin-discovery.ts`。以生成的菜单为入口，同目录同名 .plugin.json 可声明 version 1、requires、optional、gates 和 dictionaries。规则见 `server/src/core/plugin-contract.ts`。离线发现不证明已上线。首次安装或接口变化后，先在 server 执行 `pnpm openapi:export`，再在相邻 admin 执行 `pnpm gen:api`，确认生成页调用的操作已登记。必选依赖先登记、先启用。可选依赖只影响声明的按钮。预览核对 blockedPermissions、下游影响和最新摘要。生成、应用登记、迁移、同步菜单及授权逐项确认。重建重启后在代码生成的模块清单复核，避免把独立注册模块重复登记。
+
+### 多模块声明与交付
+
+- 先构建 server。将经核对的完整 ModuleSpec 放入 `src/modules/<moduleName>/<businessName>.jim.json` 的 `spec`，同级 `state` 取 enabled、disabled、archived。保留菜单和可选依赖声明。缺少文件不触发卸载，归档须先单独停用并确认依赖方。
+- `pnpm jim sync` 整批预览。列出 events、files、blockedAdded、blockedRemoved、字典和权限。征得确认后用 `pnpm jim sync --apply DIGEST`，摘要变化则重新预览。运行 `pnpm jim sync --check` 和 `pnpm jim doctor`，明确报告 module.sync。生成、登记、重建、迁移、菜单同步、授权、重启和实测分开记录。
