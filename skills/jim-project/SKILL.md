@@ -54,3 +54,7 @@ pnpm jim init ../demo --modules supplier,member
 
 - 声明变更先执行 `pnpm jim sync --module warehouse/balance --state disabled`。分开报告 changedModules 和 dependents。确认后对同一命令传 --apply DIGEST 只写声明。重新预览整批，用新的摘要登记。旧摘要不得重用，停用同步后才归档。
 - 单模块配置用 `pnpm jim compose plan.json --policy policy.json`，在服务端以固定的 modulePlan(scope, required, config) 重新检查。恢复器也要执行同样检查。不得由模型决定必经步骤。
+
+### 安装与本机验证
+
+构建后先运行 `pnpm jim delivery`。核对 changes、affected、blocked 和 files。undeclared 仅说明旧模块缺声明，不得自动删除或接管。获准后用 `pnpm jim delivery --apply <digest>` 登记，重新读取摘要。只在明确获准的本机开发库执行 `pnpm jim delivery --local <新摘要>`，这一步会编译、执行待办迁移和同步菜单。重新生成契约和 CRUD 元数据，重启后验证实际菜单和按钮。静态检查通过不能代替这些证据。

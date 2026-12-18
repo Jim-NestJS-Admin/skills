@@ -62,3 +62,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 
 - 示例。调用 preview_module_sync，传 `{"target":{"source":"warehouse/balance","state":"disabled"}}`。报告 changedModules、dependents、blockedAdded、blockedRemoved、nextSteps，标明 declarationOnly 的含义。预览不代表已保存。
 - 单模块 plan_composition 可附加 `"policy":{"scope":"issue","required":["issue.check","issue.submit"]}`。核对 modules、conditional、waves 与 rollback。宿主策略独立于输入，禁止把授权或核心校验变成条件动作。
+
+### 项目诊断
+
+先在 server 工作目录调用 `diagnose_delivery`，参数为 `{}`。按 checks 的 hint 定位依赖、环境、声明和接口契约缺项。用 preview_module_sync 复核权限增减，旧模块先走 preview_install。只提交问题代码、必要的模块标识和建议，不读取或发送凭证。runtimeVerified 为 false 时注明尚缺实机证据。设计器导出的 plan 和 policy 交给 plan_composition 验证，宿主仍要固定必经步骤。

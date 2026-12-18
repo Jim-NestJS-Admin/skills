@@ -64,3 +64,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 在 server 构建后，用开发 MCP 的 `preview_module_sync` 或 `pnpm jim sync` 查看 `*.jim.json` 声明引起的登记、字典及权限变化。确认后用 CLI 应用摘要，再运行 `pnpm jim sync --check`。用 `plan_composition` 预检调拨的并行批次，在「任务中心 → 编排监控」核对暂停和恢复。保留每个分支的实测结果，勿把离线预览算作业务验收。
 
 新模块预览包含 `.jim.json`。对目标状态先用 `preview_module_sync` 检查直接变更和依赖方。声明保存、整批登记和上线分别核对。用 `plan_composition` 的 `policy` 验证模块必经步骤，并核对编排监控中的恢复历史。
+
+### 安装前先诊断
+
+使用开发 MCP 的 `diagnose_delivery` 或 server 的 `pnpm jim delivery` 找到环境、契约和登记缺项。让开发者核对摘要，再分别确认源码登记和本机迁移。编排运维只能申请恢复，验收时核对本人恢复与跨账号拒绝。
