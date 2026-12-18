@@ -46,3 +46,5 @@ description: 在 Jim NestJS Admin 中给已有 CRUD 单据接入审批或审查�
 - 以 5 × 28.50 和 10 × 3.25 送审。退回后将 5 改为 4 再提，历次送审应按时间分别显示 175.00 和 146.50。编辑、详情、送审及历史分别验收，核对窄屏与英文。
 
 非金额单据仅选 reviewLines.fields（1–20 项），不生成数量、单价或合计。启用核价才适用金额规则。送审和历史共用 BusinessDocument，分别检查窄屏、长文本、金额及历史字段权限。
+
+无金额明细使用开发 MCP 的 `jim://codegen/examples/inspection`，省略 quantity 和 unitPrice。检查 1–20 个不重复的非空公开字段、禁止自审及快照版本，规划结果不应包含 totals。

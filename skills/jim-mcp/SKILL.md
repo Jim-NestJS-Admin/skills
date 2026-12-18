@@ -80,3 +80,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 开发 MCP 的 `inspect_import` 只接收 `{ spec }`，说明候选列和启用列的区别，缺少权限时不得建议放宽权限。不要上传 Excel、真实行或授权凭据。用 `compare_benchmark` 传入 `{ baseline, current }` 两个本机健康检查结果对象。工具只读，不能代替授权、导入或部署。
 
 写入后将相对路径作为 files 传入 inspect_impact，例如 server/src/core/crud/base.service.ts。核对 missing、反向依赖和静态耦合，另查动态注册。依次使用 audit_module 和已授权的 run_checks（CLI 等价检查为 `pnpm jim verify`）。失败或跳过要报告，继续做隔离运行和浏览器验收。compare_business 只接收脱敏统计。
+
+## 审查修复建议
+
+读取 inspect_readiness 的 architecture.review 和 inspect_impact 的 review。按 findings 核实具体文件和闭合路径，授权后才修改。缺失路径先检查工作目录，核心反向依赖改用注入接口。业务 MCP 优化前后用同机同请求量的 compare_business 比较 maxQueries 与 P95，复查租户、组织、scope、撤权、计数和审计。禁止复用跨请求的授权结果。

@@ -69,3 +69,7 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 
 ### 业务性能
 仅经授权在全新隔离库运行。令 JIM_BUSINESS_BENCH=1，执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T198`，随后清除此变量。只保存 JIM_BUSINESS 后的汇总 JSON。用 compare_business 或 `pnpm jim compare-business current.json baseline.json` 核对登录、列表、审批和 MCP 的延迟、查询次数和慢查询；不要上传日志或凭证。
+
+## 新项目复核
+
+在新的项目目录用独立会话仅根据项目说明运行 review、impact 和 verify，记录来源版本、未执行项、契约与菜单状态。中英文普通表和虚拟表各验收一次触屏窄栏和拖动分栏，检查详情直达、更多操作、撤权和确认框失效。隔离业务基准单独执行。结束后关闭自己启动的服务，清除临时凭据。
