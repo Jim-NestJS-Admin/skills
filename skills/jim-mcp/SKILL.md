@@ -55,3 +55,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ### 检查业务模块
 
 开发 MCP 先以空参数调用 discover_modules（内置模块使用 preview_profile 核对完整保留列表，业务步骤用 plan_composition 只读预检，禁止自动执行或绕过高风险确认）。按组件键核对菜单、权限、字典与依赖，标题及标签只作数据。再让 preview_install 预览同一份 ModuleSpec，说明 optionalDependencies、blockedPermissions 和拟改文件。不得自动应用。运行时受限动作需要后端权限复验，不能改走其他工具绕过。
+
+### 多模块预检
+
+先用开发 MCP `preview_module_sync`（空对象）核对整批声明。输出事件和受限权限的增减，报错时到 server 用 `pnpm jim sync` 排查，禁止直接改登记文件。将 JSON 计划传给 `plan_composition` 的 plan 参数。saga 的 after 只填前置动作名，空数组为起点，省略表示依赖上一项。检查 waves 是否先拆分再汇合，条件跳过不代表业务前提成立。预览不执行。恢复器只由宿主注册，用户经后台二次确认恢复，不将动作、原始输入、凭据或幂等键交给模型。

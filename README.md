@@ -58,3 +58,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 ### 模块生命周期与事务
 
 先用 jim-project 核对保留列表和归档影响。jim-mcp 使用开发工具 `discover_modules`、`preview_profile`、`preview_install` 和 `plan_composition` 只读预览。用 jim-testing 在授权隔离库检查权限、同键重放、回滚和恢复。业务写入由可信后台任务执行。
+
+### 多模块一起交付
+
+在 server 构建后，用开发 MCP 的 `preview_module_sync` 或 `pnpm jim sync` 查看 `*.jim.json` 声明引起的登记、字典及权限变化。确认后用 CLI 应用摘要，再运行 `pnpm jim sync --check`。用 `plan_composition` 预检调拨的并行批次，在「任务中心 → 编排监控」核对暂停和恢复。保留每个分支的实测结果，勿把离线预览算作业务验收。

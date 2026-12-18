@@ -58,3 +58,7 @@ Use jim-crud for plan_upgrade and file verification, jim-mcp for scoped analytic
 ### Module lifecycle and transactions
 
 Use jim-project to check the keep list and archival impact. In jim-mcp, preview with the development tools `discover_modules`, `preview_profile`, `preview_install` and `plan_composition`. Follow jim-testing to verify permissions, idempotent replay, rollback and recovery in an approved isolated database. Only trusted server jobs execute business writes.
+
+### Shipping multiple modules
+
+Build server and preview the registry, dictionary and permission changes for `*.jim.json` with the development MCP tool `preview_module_sync` or `pnpm jim sync`. After approval, apply the digest with the CLI and run `pnpm jim sync --check`. Inspect the parallel batches with `plan_composition`, then verify pause and recovery in **Task Center → Orchestration**. Report offline checks separately from observed business results.
