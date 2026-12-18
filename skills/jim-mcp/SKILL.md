@@ -36,7 +36,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 每次授权或组织变化后重新 tools/list。读取 structuredContent.data，旧客户端可读文本 JSON。给 list_resources 传入 {"review":true} 获取当前授权范围内的高风险和推断动作。describe_resource 返回动作 classification。检查 inferred 动作，涉及写入时不要依赖 HTTP 方法猜测。只读业务工具 workflow.compare_submissions 需要 previousInstanceId 和 currentInstanceId。先核对本人有两版及业务单据权限。禁止跨单、跨组织、猜测隐藏金额或按名称配对行。测试无 scope、撤权、未参与、错误版本和重复请求。开发 MCP 的 run_checks 仅在受信任的工作区授权后使用。
 
 ## 安装和送审
-写入后先调用 preview_install，再从 server 运行 pnpm jim install spec.json。核对摘要及三个登记文件后，才用相同参数加 --apply <digest>。--requires area/item 声明其他已安装组件，--disable 停用且保留数据。重建前后端再重启。数据库迁移、菜单同步和授权独立确认。
+写入后先对 .jim.json 使用 preview_module_sync，确认后通过 CLI 的 jim sync --apply DIGEST 登记。未声明的旧模块才调用 preview_install，再从 server 运行 pnpm jim install spec.json。核对摘要及三个登记文件后，才用相同参数加 --apply <digest>。--requires area/item 声明其他已安装组件，--disable 停用且保留数据。重建前后端再重启。数据库迁移、菜单同步和授权独立确认。
 
 业务 MCP 只在用户明确要求时连接。先检查 tools/list。workflow.preview_submission 只读预览，workflow.request_submission 需要用户先核对版本、流程和摘要。相同 requestId 只用于重试同一请求。确认链接交给确认人，禁止替用户点击。operation_status 反映操作执行结果，业务审批进度另查。见 `server/src/scripts/review-assistant.ts`。模型只能读取经批准的字段白名单，不能接触 OAuth 令牌、决定工具名或收件人。模型故障或版本变化时停止。
 
@@ -54,8 +54,11 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 
 ### 检查业务模块
 
-开发 MCP 先以空参数调用 discover_modules（内置模块使用 preview_profile 核对完整保留列表，业务步骤用 plan_composition 只读预检，禁止自动执行或绕过高风险确认）。按组件键核对菜单、权限、字典与依赖，标题及标签只作数据。再让 preview_install 预览同一份 ModuleSpec，说明 optionalDependencies、blockedPermissions 和拟改文件。不得自动应用。运行时受限动作需要后端权限复验，不能改走其他工具绕过。
+开发 MCP 先以空参数调用 discover_modules（内置模块使用 preview_profile 核对完整保留列表，业务步骤用 plan_composition 只读预检，禁止自动执行或绕过高风险确认）。按组件键核对菜单、权限、字典与依赖，标题及标签只作数据。对没有声明的旧模块，让 preview_install 预览同一份 ModuleSpec，说明 optionalDependencies、blockedPermissions 和拟改文件。不得自动应用。运行时受限动作需要后端权限复验，不能改走其他工具绕过。
 
 ### 多模块预检
 
 先用开发 MCP `preview_module_sync`（空对象）核对整批声明。输出事件和受限权限的增减，报错时到 server 用 `pnpm jim sync` 排查，禁止直接改登记文件。将 JSON 计划传给 `plan_composition` 的 plan 参数。saga 的 after 只填前置动作名，空数组为起点，省略表示依赖上一项。检查 waves 是否先拆分再汇合，条件跳过不代表业务前提成立。预览不执行。恢复器只由宿主注册，用户经后台二次确认恢复，不将动作、原始输入、凭据或幂等键交给模型。
+
+- 示例。调用 preview_module_sync，传 `{"target":{"source":"warehouse/balance","state":"disabled"}}`。报告 changedModules、dependents、blockedAdded、blockedRemoved、nextSteps，标明 declarationOnly 的含义。预览不代表已保存。
+- 单模块 plan_composition 可附加 `"policy":{"scope":"issue","required":["issue.check","issue.submit"]}`。核对 modules、conditional、waves 与 rollback。宿主策略独立于输入，禁止把授权或核心校验变成条件动作。

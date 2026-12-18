@@ -41,7 +41,7 @@ pnpm jim init ../demo --modules supplier,member
 - 在 server 运行 `pnpm jim profile`，再用完整保留列表 `pnpm jim profile member,file` 或 `none` 预览。开发 MCP 用 preview_profile。核对 added、disabled 和 digest，经确认后在相同 CLI 命令追加 --apply 摘要。保留内部存储和迁移。裁剪文件接口会影响上传。
 - 生成模块先 --disable，再 --uninstall，每步重新预览。卸载写归档标记，批准后迁移、重建、menus:local，复查旧菜单 ID 及角色。恢复用原规格重新 install 和同步菜单。
 - `pnpm jim compose plan.json` 和 plan_composition 只检查计划。例如 `{"name":"receive","mode":"saga","steps":[{"action":"purchase.post","compensate":"purchase.reverse"},{"action":"stock.add","compensate":"stock.remove","retries":1,"timeoutMs":5000,"when":{"field":"approved","equals":true}}]}`。条件仅对当前步骤生效。整单授权与已审批状态在宿主内复核。atomic 同库模式不写 compensate。
-- 可信宿主导入 `server/src/core/composition/runner.ts` 的 CompositionModule，在已验证的 system 上下文注入 CompositionRunner，按 `run(plan, key, input, actions, command)` 执行。actions 为代码注册的 Map，每项 permission 和 execute({manager,input,key,signal})。领域服务仅使用当前事务和数据权限，不发外部消息。禁止将 plan 或 actions 暴露给业务 MCP 或浏览器。临时错误抛 RetryStep，paused 后用原键原输入 resume 或 cancel。优先实测重复请求、越权、断点及补偿。
+- 可信宿主导入 `server/src/core/composition/composition.module.ts` 的 CompositionModule，在已验证的 system 上下文注入 CompositionRunner，按 `run(plan, key, input, actions, command)` 执行。actions 为代码注册的 Map，每项 permission 和 execute({manager,input,key,signal})。领域服务仅使用当前事务和数据权限，不发外部消息。禁止将 plan 或 actions 暴露给业务 MCP 或浏览器。临时错误抛 RetryStep，paused 后用原键原输入 resume 或 cancel。优先实测重复请求、越权、断点及补偿。
 
 ### 模块发现与启停
 
@@ -49,5 +49,8 @@ pnpm jim init ../demo --modules supplier,member
 
 ### 多模块声明与交付
 
-- 先构建 server。将经核对的完整 ModuleSpec 放入 `src/modules/<moduleName>/<businessName>.jim.json` 的 `spec`，同级 `state` 取 enabled、disabled、archived。保留菜单和可选依赖声明。缺少文件不触发卸载，归档须先单独停用并确认依赖方。
+- 先构建 server。新项目检查生成器自动输出的声明，旧模块缺声明时才将经核对的完整 ModuleSpec 放入 `src/modules/<moduleName>/<businessName>.jim.json` 的 `spec`，同级 `state` 取 enabled、disabled、archived。保留菜单和可选依赖声明。缺少文件不触发卸载，归档须先单独停用并确认依赖方。
 - `pnpm jim sync` 整批预览。列出 events、files、blockedAdded、blockedRemoved、字典和权限。征得确认后用 `pnpm jim sync --apply DIGEST`，摘要变化则重新预览。运行 `pnpm jim sync --check` 和 `pnpm jim doctor`，明确报告 module.sync。生成、登记、重建、迁移、菜单同步、授权、重启和实测分开记录。
+
+- 声明变更先执行 `pnpm jim sync --module warehouse/balance --state disabled`。分开报告 changedModules 和 dependents。确认后对同一命令传 --apply DIGEST 只写声明。重新预览整批，用新的摘要登记。旧摘要不得重用，停用同步后才归档。
+- 单模块配置用 `pnpm jim compose plan.json --policy policy.json`，在服务端以固定的 modulePlan(scope, required, config) 重新检查。恢复器也要执行同样检查。不得由模型决定必经步骤。
