@@ -46,4 +46,7 @@ description: 在 Jim NestJS Admin 中从需求或已有表设计、预览、生�
 
 ## Excel 批量新增
 
-先核对标准单表的新增权限和钩子。仅在明确需要时设置 `options.importFields`，最多 40 个独立的 string、text、boolean 或 int 字段，包含无默认值的必填属性，排除 fieldPerm、子表和敏感信息。用 `pnpm jim import-plan ./spec.json` 检查 enabled、fields、candidates、permission。不要将导出表直接当成导入模板。仅让用户在后台下载当前模板、预览并确认。
+先核对标准 CRUD 的新增权限和钩子。仅在明确需要时设置 `options.importFields`，最多 40 个独立的 string、text、boolean 或 int 字段，包含无默认值的必填属性，排除 fieldPerm 和敏感信息。主子表仅支持一个子表，显式设置 options.importDetails，分组列 _group 占一列，主子合计最多 40 列。用 `pnpm jim import-plan ./spec.json` 检查 enabled、fields、candidates、permission。不要将导出表直接当成导入模板。仅让用户在后台下载当前模板、预览并确认。
+
+### 主子表预检
+参考 [巡检规格](references/inspection.json)。用 inspectionNo、inspector 和 lines.item、lines.result，在不同位置插入同组明细并调整列序。核对 3 行归成 2 张单据、同组冲突定位原始行、访客不能下载模板、重放返回原任务。仍须逐单校验当前新增权限和明细可写字段。
