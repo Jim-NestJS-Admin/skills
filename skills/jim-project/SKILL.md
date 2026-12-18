@@ -72,3 +72,6 @@ pnpm jim init ../demo --modules supplier,member
 ## 模块复审
 
 对临时模块记录启用、停用、两次归档和恢复，每次应用声明后构建、重启并核对路由、菜单及按钮 ID、权限和字典。重复归档应无登记变动。按需独立验证内置 profile，会员依赖 CMS。内部存储可继续被调用，不能据此判断文件管理入口已开放。
+
+### 升级底座
+先核对 server 和 admin 内目标提交已拉取。执行 `pnpm jim upgrade-check origin/main origin/main`，依次核对 dirty、conflicts、overlap 和 migrations，遇缺失共同祖先或历史迁移变化先停止。它不运行迁移。备份和隔离演练通过后单独确认实际升级。

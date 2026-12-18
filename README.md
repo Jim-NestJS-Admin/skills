@@ -77,4 +77,6 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 
 ## 批量新增与回归检查
 
-按 jim-crud 准备单表规格，用 jim-mcp 的 `inspect_import` 检查导入列与新增权限。工作簿留在业务后台，由操作者确认。按 jim-testing 对照本机基准和发布产物，按 jim-project 复核模块生命周期。
+按 jim-crud 准备单表或单子表规格，用 jim-mcp 的 `inspect_import` 检查导入列与新增权限。工作簿留在业务后台，由操作者确认。按 jim-testing 对照本机基准和发布产物，按 jim-project 复核模块生命周期。
+
+[设备巡检样例](skills/jim-crud/references/inspection.json) 演示非金额单据。改动前后使用 inspect_impact 和 audit_module，经授权执行 run_checks。升级前使用 jim upgrade-check 核对业务冲突和迁移，性能样本由 compare_business 复核。

@@ -77,4 +77,6 @@ Start with the `assembly` report from `inspect_readiness` or run `pnpm jim readi
 
 ## Bulk creation and regression checks
 
-Use jim-crud for single-table specs and jim-mcp with `inspect_import` to review columns and create permissions. Keep workbooks in the admin UI for human confirmation. Follow jim-testing for local baseline comparisons and release checks, and jim-project for lifecycle verification.
+Use jim-crud for single-table or one-child specs and jim-mcp with `inspect_import` to review columns and create permissions. Keep workbooks in the admin UI for human confirmation. Follow jim-testing for local baseline comparisons and release checks, and jim-project for lifecycle verification.
+
+The [inspection example](skills/jim-crud/references/inspection.json) covers non-priced lines. Use inspect_impact and audit_module before requesting run_checks. Check local conflicts and migrations with jim upgrade-check and compare sanitized measurements with compare_business.

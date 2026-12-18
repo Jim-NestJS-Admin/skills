@@ -66,3 +66,6 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 ## 导入和回归
 
 在获准的隔离库验证错误行、被遮蔽字段、越权、重复提交、跨 50 行批次、途中失败与恢复。按主键和成功数量核对断点之前无重复。使用同机同负载的原始 JSON 执行 `pnpm jim release-check .env.production --compare baseline.json current.json`。任一样本不合格或 P95 同时超过基线的 125% 和基线加 5 ms 时停止。查明原因再测，不能覆盖基线掩盖失败。
+
+### 业务性能
+仅经授权在全新隔离库运行。令 JIM_BUSINESS_BENCH=1，执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T198`，随后清除此变量。只保存 JIM_BUSINESS 后的汇总 JSON。用 compare_business 或 `pnpm jim compare-business current.json baseline.json` 核对登录、列表、审批和 MCP 的延迟、查询次数和慢查询；不要上传日志或凭证。
