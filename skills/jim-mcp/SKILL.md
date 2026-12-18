@@ -70,3 +70,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 新项目第一步
 
 开发 MCP 调用 `inspect_readiness`，参数为空对象。仅报告首个 blocker 和 next，修复后再查。runtimeVerified 为 false 时不得声称业务可用。不支持时用 server 的 `pnpm jim readiness`，或旧版 project_doctor。升级用 plan_upgrade 的 versions.from 与 versions.to，两者成对传入。回退、环境写入和压测只走获准的本地 CLI。
+
+## 识别登记漂移
+
+开发 MCP 先调用 inspect_readiness，参数为 `{}`。检查 assembly.state、changedFiles 和 blockers。affected 最多列 20 项，完整影响见 preview_module_sync。runtimeVerified 为 false 时另附实际验收证据。不要让工具接收二维码、恢复码、密钥或会话。

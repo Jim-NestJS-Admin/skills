@@ -39,3 +39,7 @@ description: 在 Jim NestJS Admin 中从需求或已有表设计、预览、生�
 升级存量模块。用 plan_upgrade 或 pnpm jim upgrade before.json after.json 比较主子表和权限。附 preview_spec 的结果文件 --preview preview.json，遇到 skip-modified、删除、权限或回填冲突先暂停。获准写入后重新预览，加 --check 验证全部 unchanged，再做 audit_module、授权后的 run_checks 及实际页面验收。先 --disable 再 --uninstall，每次重新预览并核对摘要。保留源码和业务数据，单独检查权限。
 
 核对 `server/src/scripts/module-upgrade.ts`。明细检查 documents 下的 lines 翻译，保留项目自定义文案。
+
+## 查询、表格和详情
+
+优先复用 Crud 目录中的 useCrudQuery、useCrudTable、useCrudDetails。重置查询保留左侧树范围，隐藏和脱敏字段不进入快捷过滤，详情按 readCell 决定可见性。验证常规表与虚拟表的列宽、排序和窄屏操作。生成向导的 useSpecDelivery 在指纹变化后清除覆盖选择，写入前逐项核对。

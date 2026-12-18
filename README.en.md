@@ -72,3 +72,5 @@ Call the development MCP tool `diagnose_delivery` or run `pnpm jim delivery` in 
 ## From connection to acceptance
 
 Call `inspect_readiness` on the development MCP server first, or build server and run `pnpm jim readiness`. Resolve blockers before inspect_module, preview_spec and human diff review. See jim-project for setup and rollback, jim-security for TOTP and SSO, and jim-testing for build and loopback checks.
+
+Start with the `assembly` report from `inspect_readiness` or run `pnpm jim readiness --check` in server. Use jim-project for registry drift, jim-security for authenticator recovery and logout events, and jim-testing for runtime evidence.
