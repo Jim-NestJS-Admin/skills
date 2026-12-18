@@ -74,3 +74,7 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 首次连接开发 MCP 先调用 `inspect_readiness`，离线等价命令是 server 构建后的 `pnpm jim readiness`。按 blockers 排查，再执行 inspect_module、preview_spec 和人工差异审查。项目初始化和源码回退见 jim-project，双因素与 SSO 见 jim-security，构建与回环基准见 jim-testing。
 
 模块接入先读 `inspect_readiness` 的 `assembly` 或在 server 运行 `pnpm jim readiness --check`。登记差异交给 jim-project，认证器恢复与退出回调交给 jim-security，运行验证见 jim-testing。
+
+## 批量新增与回归检查
+
+按 jim-crud 准备单表规格，用 jim-mcp 的 `inspect_import` 检查导入列与新增权限。工作簿留在业务后台，由操作者确认。按 jim-testing 对照本机基准和发布产物，按 jim-project 复核模块生命周期。

@@ -74,3 +74,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 识别登记漂移
 
 开发 MCP 先调用 inspect_readiness，参数为 `{}`。检查 assembly.state、changedFiles 和 blockers。affected 最多列 20 项，完整影响见 preview_module_sync。runtimeVerified 为 false 时另附实际验收证据。不要让工具接收二维码、恢复码、密钥或会话。
+
+## 导入与性能工具
+
+开发 MCP 的 `inspect_import` 只接收 `{ spec }`，说明候选列和启用列的区别，缺少权限时不得建议放宽权限。不要上传 Excel、真实行或授权凭据。用 `compare_benchmark` 传入 `{ baseline, current }` 两个本机健康检查结果对象。工具只读，不能代替授权、导入或部署。
