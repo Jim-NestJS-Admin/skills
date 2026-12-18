@@ -68,3 +68,7 @@ pnpm jim init ../demo --modules supplier,member
 ## 核对装配
 
 `pnpm jim readiness --check` 返回非零时读取 blockers。assembly.state 为 drift 时只预览 jim sync，核对受影响模块和依赖。invalid 时先检查项目并列目录、声明和依赖环。aligned 后仍要在获准环境重建、同步菜单和重启。停用、归档、恢复时各核对路由、按钮、权限和模块字典。
+
+## 模块复审
+
+对临时模块记录启用、停用、两次归档和恢复，每次应用声明后构建、重启并核对路由、菜单及按钮 ID、权限和字典。重复归档应无登记变动。按需独立验证内置 profile，会员依赖 CMS。内部存储可继续被调用，不能据此判断文件管理入口已开放。

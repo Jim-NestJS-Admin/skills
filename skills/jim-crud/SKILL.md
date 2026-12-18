@@ -43,3 +43,7 @@ description: 在 Jim NestJS Admin 中从需求或已有表设计、预览、生�
 ## 查询、表格和详情
 
 优先复用 Crud 目录中的 useCrudQuery、useCrudTable、useCrudDetails。重置查询保留左侧树范围，隐藏和脱敏字段不进入快捷过滤，详情按 readCell 决定可见性。验证常规表与虚拟表的列宽、排序和窄屏操作。生成向导的 useSpecDelivery 在指纹变化后清除覆盖选择，写入前逐项核对。
+
+## Excel 批量新增
+
+先核对标准单表的新增权限和钩子。仅在明确需要时设置 `options.importFields`，最多 40 个独立的 string、text、boolean 或 int 字段，包含无默认值的必填属性，排除 fieldPerm、子表和敏感信息。用 `pnpm jim import-plan ./spec.json` 检查 enabled、fields、candidates、permission。不要将导出表直接当成导入模板。仅让用户在后台下载当前模板、预览并确认。
