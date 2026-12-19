@@ -103,6 +103,12 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 
 用同一份目标规格生成预览，再将完整预览、登记历史与审计结果传给 `jim upgrade before.json after.json --preview preview.json --history history.json --audit audit.json`。开发 MCP 的 `plan_upgrade` 对应参数为 `before`、`after`、`preview`、`history`、`audit`。请在本机保管完整预览，其中包含写入确认值。
 
-`diagnostics.version=2` 的 `target` 与 `preview` 分别为目标规格和预览指纹的摘要。向导仅在安全上下文中计算摘要。模块相同也要核对当前规格与最新预览。旧版报告、预览变化或缺少审计、历史和列观测时，请更新材料。报告不能证明实际库、授权或应用已就绪。
+`diagnostics.version=3` 的 `target` 与 `preview` 分别为目标规格和预览指纹的摘要。向导仅在安全上下文中计算摘要。模块相同也要核对当前规格与最新预览。旧版报告、预览变化或缺少审计、历史和本次必需的观测时，请更新材料。报告不能证明实际库、授权或应用已就绪。
+
+`jim upgrade` 和开发 MCP 的 `plan_upgrade` 共用 v3 报告。分别查看 `evidence.columns` 和 `evidence.indexes`。仅改标题或标签时两项均为 `not_applicable`。新增列使用 `history.observed`。增删唯一索引使用 `history.indexes`，每项填写登记文件名 `migration`、表名 `table`、列名 `column` 和 `actual`。索引不存在填 `null`，存在时提供 `{"unique":true,"columns":["tenant_id","code","active_guard"]}`，将 code 换成实际列名。混合变更同时提供两组材料。`missing` 需补证，`conflict` 停止重放，`verified` 仅说明所交材料一致。改列、增删唯一约束仍需人工审查。
+
+新生成的增量迁移先在同一数据库连接申请表级命名锁，再核对结构和有效记录的重复值。锁仅协调遵守同一约定的执行者。执行前暂停其他写入，单独备份并演练恢复。若 DDL 已生效但未记账，暂停重放，核对审批快照、迁移表和备份。
 
 送审时用 `workflow.preview_submission` 的版本、流程和摘要调用 `workflow.request_submission`，重试保持 requestId，原组织本人确认后用 `operation_status` 核实结果。禁止替用户确认。
+
+送审确认在写入事务中复核客户端、授权、账号、组织成员和角色。验证撤权先提交时拒绝写入，送审先提交时重试仍只有一条流程。菜单同步后按需授予 `notify:message:review`，同时要求本人消息详情权限。核对投递时区分未发出 `unsent`、明确拒绝 `rejected` 和结果未知 `review`。仅在核实回执后选择已收到、未收到并重试或停止。操作按记录版本互斥，原因与操作人随事务审计。重试前复核任务和收件权限。渠道失去去重能力时暂停自动重试。
