@@ -88,3 +88,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 开发工具的证据
 
 inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态值引用。preview_profile 的 fileCenter 分开报告对外接口与内部存储。run_checks 按 durationMs、reason 和提示定位，不传子进程日志。compare_business 可对比同样本量的双并发 pairs 汇总，批次 SQL 与串行单次 SQL 分开报告。
+
+升级已登记巡检时，对照 `jim upgrade` 和 `plan_upgrade` 的摘要与迁移顺序，保留手改。用 `jim sync` 预览 Create 与 Update 登记，迁移单独确认。核对双语标题、旧数据、旧快照和重复预览。代码回退与数据恢复分开决策。
+
+在独立库和 Redis 中临时设置 `JIM_BUSINESS_WINDOWS=1`，单独运行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T229`。每个窗口连续 13 批，每批 5 次查询，窗口间等待 61 秒。核对每轮 60 次成功、5 次限流、无服务错误、撤权后 5 次拒绝和月度净增 180。分别报告成功请求 P95、单请求与整批 SQL 峰值、100 ms 以上慢查询和未释放的 QueryRunner。避免跨 UTC 月界运行。结果仅代表本机突发负载。

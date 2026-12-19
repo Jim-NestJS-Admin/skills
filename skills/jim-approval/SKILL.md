@@ -52,3 +52,5 @@ description: 在 Jim NestJS Admin 中给已有 CRUD 单据接入审批或审查�
 ## 生成巡检模块复测
 
 在一次性项目按内置 `inspection.json` 生成并登记巡检模块。确认使用空的专用 `_test` 库、独立 Redis，禁用外发通知。在 server 临时设置 `JIM_INSPECTION_E2E=1`，运行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T218`，随后移除开关。测试会创建模拟租户与账号，登录后验证自审拦截、越权拒绝、驳回修改、重提通过、历史快照和会话撤销。
+
+在一次性项目运行 `pnpm test:inspection`。按 server README 配置隔离库和浏览器。分别检查隐藏主字段、只隐藏明细、切换组织和撤权后的历史快照。导入模板与 MCP 不得重新提供已隐藏字段。
