@@ -23,3 +23,7 @@ description: 修改 Jim NestJS Admin 已有 Vue 3 页面、PlusForm 表单、虚
 复用 `admin/src/components/Crud/BusinessDocument.vue`。单号和合计放页首，基础信息随容器分列。明细支持数值右对齐与明确指定可合计列，窄屏切换为逐行展示。引用和附件用具名插槽。禁止从掩码字段推导金额。预览、历史与详情保持同一字段语义，办理区域保留在工作流宿主。
 
 默认业务菜单和标题复用 `documents.<module>.<business>.title`，双语键齐全且中文匹配时才替换，保留自定义菜单。创建时间等系统列回退到 `businessDoc.fields`。审批单使用 `_display` 呈现可见名称，历次送审复用 `SubmissionHistory`，历史只读，核验中英文与 390px。
+
+## 共享布局与生命周期
+
+双栏复用 `admin/src/components/Crud/useSplitLayout.ts`。用容器宽度核对字典与页面配置的上下排列。跨业务请求使用 `admin/src/platform/useRequestScope.ts`，避免反向依赖 workflow。生成器切换会话或卸载时取消校验，旧响应不能覆盖新表单。检查首次登录、退出重登和菜单标签恢复。
