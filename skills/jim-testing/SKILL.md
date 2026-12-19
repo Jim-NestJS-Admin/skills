@@ -97,3 +97,9 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 在已生成并登记巡检模块的一次性项目中，按后端 README 设置独立 MySQL 测试库、Redis、Playwright 和本机 Chrome。重新导出 OpenAPI 并生成客户端。在 server 同时设置 `JIM_INSPECTION_BROWSER=1`、`JIM_INSPECTION_UI=1`、`JNA_BROWSER_CHANNEL=chrome`，运行 `pnpm test:inspection`。仅开第一个开关时仍使用组件测试入口。完整模式从正式登录表单进入，验证码由专用 Redis 提供。核对双账号、中文桌面和英文窄屏、菜单、待办、驳回、重提、审批、历史深链接、切换组织和撤权后返回。结束后清除开关并关闭临时服务。
 
 独立库中临时设置 `JIM_BUSINESS_BOUNDARY=1` 后执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T236 --disableConsoleIntercept`。仅在已授权的计费回调内控制日期。核对跨 UTC 月界两个窗口各消费最后一个额度，重试不超额，其他租户计数不变。撤权竞争中区分在途请求和撤权完成后的新请求。报告仅代表两批计费操作的观测值。
+
+### 并行通知与授权边界
+
+在仅本机可访问的导出项目，先构建并跑完整双语巡检。保留同一专用测试库、Redis 和 `JIM_INSPECTION_RECOVERY=1`。要复验进程中断，直接执行 `node test/inspection-recovery.mjs race`，随后执行 `node test/inspection-recovery.mjs repeat`。race 替代首次 resume，已消费过的夹具需重新生成。子进程在站内信写入但未提交时退出，再模拟投递租约提交后退出。主进程验证回滚、跨租户不可见、过期接管、两次认领和一次本机接收。测试替身不会发出外部消息。结束后移除开关并关闭专用服务。
+
+巡检专项输出 T243。切换组织后，已有 PKCE 授权仍按签发组织和当前字段权限读取。仅替换计费月份，令牌时钟保持真实。两个月分别并发争取最后一次额度，核对重试、资源权限收回和 MCP 资格撤销后的拒绝与用量。核对请求 SQL 计数和 QueryRunner 释放。独立界面回归可在配置好 Playwright 的 admin 中执行 `node test/upgrade.browser.mjs`。

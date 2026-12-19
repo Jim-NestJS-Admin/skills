@@ -96,3 +96,5 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 独立库中临时设置 `JIM_BUSINESS_BOUNDARY=1` 后执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T236 --disableConsoleIntercept`。仅在已授权的计费回调内控制日期。核对跨 UTC 月界两个窗口各消费最后一个额度，重试不超额，其他租户计数不变。撤权竞争中区分在途请求和撤权完成后的新请求。报告仅代表两批计费操作的观测值。
 
 开发 MCP 的 `plan_upgrade` 与 CLI `--history` 使用相同清单，单独核对 `remainingMigrations` 和真实数据库记录。
+
+用 `plan_upgrade` 的 `history.observed` 对照新增列实际类型、可空性和记账记录，并传 `audit_module` 输出到 `audit`。与 CLI 的 `--history`、`--audit` 和向导里的 diagnostics 对照。结构异常时停止重放。业务 MCP 的 T243 专项使用同一 PKCE 授权切换组织并核对跨月与撤权，禁止记录令牌。
