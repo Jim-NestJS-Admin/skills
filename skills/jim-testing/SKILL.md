@@ -73,3 +73,9 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 ## 新项目复核
 
 在新的项目目录用独立会话仅根据项目说明运行 review、impact 和 verify，记录来源版本、未执行项、契约与菜单状态。中英文普通表和虚拟表各验收一次触屏窄栏和拖动分栏，检查详情直达、更多操作、撤权和确认框失效。隔离业务基准单独执行。结束后关闭自己启动的服务，清除临时凭据。
+
+## 失败定位与双并发
+
+按 project 和 command 在本地单独复跑。对照 durationMs 与 reason，区分 test-timeout、timeout、output-limit、exit 和缺目录。必要时运行 `pnpm test --reporter=verbose` 对比冷启动与后续耗时。保留首次失败结果，禁止用自动重试覆盖。
+
+在上述隔离基准上同时设置 JIM_BUSINESS_PAIRS=1，结束后清除两个开关。两份报告均须包含 pairs 或均省略。每组 5 批，每批 2 个并发请求。对比批耗时与 maxBatchQueries，不能当成单次数据。

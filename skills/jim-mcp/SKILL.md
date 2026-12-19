@@ -84,3 +84,7 @@ description: 在 Jim NestJS Admin 配置、扩展或排查本地代码生成 MCP
 ## 审查修复建议
 
 读取 inspect_readiness 的 architecture.review 和 inspect_impact 的 review。按 findings 核实具体文件和闭合路径，授权后才修改。缺失路径先检查工作目录，核心反向依赖改用注入接口。业务 MCP 优化前后用同机同请求量的 compare_business 比较 maxQueries 与 P95，复查租户、组织、scope、撤权、计数和审计。禁止复用跨请求的授权结果。
+
+## 开发工具的证据
+
+inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态值引用。preview_profile 的 fileCenter 分开报告对外接口与内部存储。run_checks 按 durationMs、reason 和提示定位，不传子进程日志。compare_business 可对比同样本量的双并发 pairs 汇总，批次 SQL 与串行单次 SQL 分开报告。

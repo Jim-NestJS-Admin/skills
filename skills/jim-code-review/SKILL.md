@@ -19,3 +19,7 @@ description: 对 Jim NestJS Admin 的分支、PR 或跨仓改动做代码审查�
 ## 自动检查与人工复核
 
 从构建后的 server 运行 `pnpm jim review`。先核实 complete，再按 review.findings 的 severity、rule、files、fix 建立清单。错误优先，按 fileCycles 的路径核对实际引用。valueCycles 只反映目录互引。显式类型、动态加载都进入影响分析，禁止把装饰器和注入令牌直接改成类型导入。修复后按原路径运行 impact，说明剩余风险和回归结果。
+
+## 目录互引与装配
+
+用 cycleEdges 逐条核对静态引用两端，cycleEdgesTruncated 为真时再查源码。检查 file、system、tenant 的目录、配额、用量服务及模块导出边界。工作流持久化复用调用方事务，检查待办锁、实例版本、查看人和发件箱是否一致。重复归档可有 unchanged 预览，但登记差异、影响范围和新增生命周期通知都应为空。

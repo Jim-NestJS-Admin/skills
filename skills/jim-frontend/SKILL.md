@@ -27,3 +27,7 @@ description: 修改 Jim NestJS Admin 已有 Vue 3 页面、PlusForm 表单、虚
 ## 共享布局与生命周期
 
 双栏复用 `admin/src/components/Crud/useSplitLayout.ts`。用容器宽度核对字典与页面配置的上下排列。跨业务请求使用 `admin/src/platform/useRequestScope.ts`，避免反向依赖 workflow。生成器切换会话或卸载时取消校验，旧响应不能覆盖新表单。检查首次登录、退出重登和菜单标签恢复。
+
+## 逐页验收
+
+在 admin 下运行 `node test/page-matrix.browser.mjs`。对新增内置导航页补齐合成数据、可见状态和只读角色断言。用 `node test/crud-layout.browser.mjs` 复核普通表、虚拟表、窄栏与撤权。复用 useCrudActions 和 useSpecSources。页面夹具不代表后端实际授权通过。
