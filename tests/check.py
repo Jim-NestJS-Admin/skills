@@ -16,6 +16,11 @@ def require(condition, message):
 
 
 def check(workspace):
+    workflow = yaml.safe_load((ROOT / ".github/workflows/check.yml").read_text(encoding="utf-8"))
+    # PyYAML 按 YAML 1.1 将未加引号的 on 解析为布尔值。
+    events = workflow.get("on", workflow.get(True))
+    require("pull_request" in events and not events["pull_request"], "开发分支之间的 PR 也须运行校验")
+    require(events["push"]["branches"] == ["main"], "推送检查仅在 main 执行")
     folders = {p.name: p for p in (ROOT / "skills").iterdir() if p.is_dir()}
     require(folders, "技能目录为空")
     for readme in ("README.md", "README.en.md"):
