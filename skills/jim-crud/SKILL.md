@@ -52,3 +52,7 @@ description: 在 Jim NestJS Admin 中从需求或已有表设计、预览、生�
 
 ### 主子表预检
 参考 [巡检规格](references/inspection.json)。用 inspectionNo、inspector 和 lines.item、lines.result，在不同位置插入同组明细并调整列序。核对 3 行归成 2 张单据、同组冲突定位原始行、访客不能下载模板、重放返回原任务。仍须逐单校验当前新增权限和明细可写字段。
+
+## 本机初始化
+
+完整初始化前设置本机 `BOOTSTRAP_PASSWORD`，至少 8 位、最多 72 字节，含字母和数字，与账号不同。`BOOTSTRAP_USERNAME` 省略时为 `admin`。`jim init --setup` 在新项目生成随机密码。`jim doctor` 和 `project_doctor` 的 `bootstrap` 项只检查本机 `.env`，不会显示密码。已有账号不会被重置。初始化后可移除密码，单独迁移和菜单同步无须提供。 巡检示例的登记、菜单同步、授权和双账号审批分别验证。
