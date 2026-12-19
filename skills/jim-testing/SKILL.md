@@ -79,3 +79,9 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 按 project 和 command 在本地单独复跑。对照 durationMs 与 reason，区分 test-timeout、timeout、output-limit、exit 和缺目录。必要时运行 `pnpm test --reporter=verbose` 对比冷启动与后续耗时。保留首次失败结果，禁止用自动重试覆盖。
 
 在上述隔离基准上同时设置 JIM_BUSINESS_PAIRS=1，结束后清除两个开关。两份报告均须包含 pairs 或均省略。每组 5 批，每批 2 个并发请求。对比批耗时与 maxBatchQueries，不能当成单次数据。
+
+## 分级并发与面板交互
+
+在隔离测试库的 T198 命令中同时设置 `JIM_BUSINESS_BENCH=1`、`JIM_BUSINESS_LEVELS=1`，结束后清除两个变量。`levels` 按 1、2、5、10 并发各采集 5 批 MCP 查询。最后一档前等待 61 秒，让用户限流窗口自然到期，等待不计入延迟。分别查看 `p95Ms`、`maxQueries` 和整批 `batchP95Ms`、`maxBatchQueries`。两份报告须同档同批，`failures` 非零则对比失败。另验证跨租户撤权被拒和本人撤权后 10 个并发请求均返回 401。
+
+在有 Playwright 和 Chrome 的环境运行 `node test/panel-actions.browser.mjs`，配合 `node test/page-matrix.browser.mjs`。前者检查 15 个专用面板的刷新、切换、搜索、空状态和权限，后者检查全部内置页面的布局。使用模拟数据，登录后的真实接口另测。

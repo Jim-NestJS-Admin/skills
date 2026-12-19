@@ -48,3 +48,7 @@ description: 在 Jim NestJS Admin 中给已有 CRUD 单据接入审批或审查�
 非金额单据仅选 reviewLines.fields（1–20 项），不生成数量、单价或合计。启用核价才适用金额规则。送审和历史共用 BusinessDocument，分别检查窄屏、长文本、金额及历史字段权限。
 
 无金额明细使用开发 MCP 的 `jim://codegen/examples/inspection`，省略 quantity 和 unitPrice。检查 1–20 个不重复的非空公开字段、禁止自审及快照版本，规划结果不应包含 totals。
+
+## 生成巡检模块复测
+
+在一次性项目按内置 `inspection.json` 生成并登记巡检模块。确认使用空的专用 `_test` 库、独立 Redis，禁用外发通知。在 server 临时设置 `JIM_INSPECTION_E2E=1`，运行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T218`，随后移除开关。测试会创建模拟租户与账号，登录后验证自审拦截、越权拒绝、驳回修改、重提通过、历史快照和会话撤销。
