@@ -98,3 +98,11 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 开发 MCP 的 `plan_upgrade` 与 CLI `--history` 使用相同清单，单独核对 `remainingMigrations` 和真实数据库记录。
 
 用 `plan_upgrade` 的 `history.observed` 对照新增列实际类型、可空性和记账记录，并传 `audit_module` 输出到 `audit`。与 CLI 的 `--history`、`--audit` 和向导里的 diagnostics 对照。结构异常时停止重放。业务 MCP 的 T243 专项使用同一 PKCE 授权切换组织并核对跨月与撤权，禁止记录令牌。
+
+### 升级报告与执行前检查
+
+用同一份目标规格生成预览，再将完整预览、登记历史与审计结果传给 `jim upgrade before.json after.json --preview preview.json --history history.json --audit audit.json`。开发 MCP 的 `plan_upgrade` 对应参数为 `before`、`after`、`preview`、`history`、`audit`。请在本机保管完整预览，其中包含写入确认值。
+
+`diagnostics.version=2` 的 `target` 与 `preview` 分别为目标规格和预览指纹的摘要。向导仅在安全上下文中计算摘要。模块相同也要核对当前规格与最新预览。旧版报告、预览变化或缺少审计、历史和列观测时，请更新材料。报告不能证明实际库、授权或应用已就绪。
+
+送审时用 `workflow.preview_submission` 的版本、流程和摘要调用 `workflow.request_submission`，重试保持 requestId，原组织本人确认后用 `operation_status` 核实结果。禁止替用户确认。
