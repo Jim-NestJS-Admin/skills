@@ -23,3 +23,7 @@ description: 对 Jim NestJS Admin 的分支、PR 或跨仓改动做代码审查�
 ## 目录互引与装配
 
 用 cycleEdges 逐条核对静态引用两端，cycleEdgesTruncated 为真时再查源码。检查 file、system、tenant 的目录、配额、用量服务及模块导出边界。工作流持久化复用调用方事务，检查待办锁、实例版本、查看人和发件箱是否一致。重复归档可有 unchanged 预览，但登记差异、影响范围和新增生命周期通知都应为空。
+
+## 复核独立项目
+
+分开核对 bootstrap 凭据状态、应用就绪和运行证据。冷启动至少用三份干净导出检查，记录首次失败的 suites、durationMs、reason，不上传日志。对照巡检模块启用、停用、归档、重复归档、恢复后的菜单标识摘要与权限。
