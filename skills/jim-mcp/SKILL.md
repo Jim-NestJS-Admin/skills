@@ -92,3 +92,7 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 升级已登记巡检时，对照 `jim upgrade` 和 `plan_upgrade` 的摘要与迁移顺序，保留手改。用 `jim sync` 预览 Create 与 Update 登记，迁移单独确认。核对双语标题、旧数据、旧快照和重复预览。代码回退与数据恢复分开决策。
 
 在独立库和 Redis 中临时设置 `JIM_BUSINESS_WINDOWS=1`，单独运行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T229`。每个窗口连续 13 批，每批 5 次查询，窗口间等待 61 秒。核对每轮 60 次成功、5 次限流、无服务错误、撤权后 5 次拒绝和月度净增 180。分别报告成功请求 P95、单请求与整批 SQL 峰值、100 ms 以上慢查询和未释放的 QueryRunner。避免跨 UTC 月界运行。结果仅代表本机突发负载。
+
+独立库中临时设置 `JIM_BUSINESS_BOUNDARY=1` 后执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T236 --disableConsoleIntercept`。仅在已授权的计费回调内控制日期。核对跨 UTC 月界两个窗口各消费最后一个额度，重试不超额，其他租户计数不变。撤权竞争中区分在途请求和撤权完成后的新请求。报告仅代表两批计费操作的观测值。
+
+开发 MCP 的 `plan_upgrade` 与 CLI `--history` 使用相同清单，单独核对 `remainingMigrations` 和真实数据库记录。
