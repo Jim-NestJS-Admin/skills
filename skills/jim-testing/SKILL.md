@@ -93,3 +93,7 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 3. 按升级步骤登记第二版并构建。保留第一版的测试库，**先不要运行自动建表测试**。仅在核准新增列迁移后，设置 `JIM_INSPECTION_UPGRADE=1`，运行 `node test/inspection-upgrade.mjs`。它在独立测试库直接验证单个迁移的 up，不登记迁移历史。检查旧值、新列为空、快照不变。开发库另按版本化迁移流程验证登记。重新生成客户端、复测并清理测试环境。
 
 在独立库和 Redis 中临时设置 `JIM_BUSINESS_WINDOWS=1`，单独运行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T229`。每个窗口连续 13 批，每批 5 次查询，窗口间等待 61 秒。核对每轮 60 次成功、5 次限流、无服务错误、撤权后 5 次拒绝和月度净增 180。分别报告成功请求 P95、单请求与整批 SQL 峰值、100 ms 以上慢查询和未释放的 QueryRunner。避免跨 UTC 月界运行。结果仅代表本机突发负载。
+
+在已生成并登记巡检模块的一次性项目中，按后端 README 设置独立 MySQL 测试库、Redis、Playwright 和本机 Chrome。重新导出 OpenAPI 并生成客户端。在 server 同时设置 `JIM_INSPECTION_BROWSER=1`、`JIM_INSPECTION_UI=1`、`JNA_BROWSER_CHANNEL=chrome`，运行 `pnpm test:inspection`。仅开第一个开关时仍使用组件测试入口。完整模式从正式登录表单进入，验证码由专用 Redis 提供。核对双账号、中文桌面和英文窄屏、菜单、待办、驳回、重提、审批、历史深链接、切换组织和撤权后返回。结束后清除开关并关闭临时服务。
+
+独立库中临时设置 `JIM_BUSINESS_BOUNDARY=1` 后执行 `pnpm test:e2e test/stage6-smoke.e2e-spec.ts -t T236 --disableConsoleIntercept`。仅在已授权的计费回调内控制日期。核对跨 UTC 月界两个窗口各消费最后一个额度，重试不超额，其他租户计数不变。撤权竞争中区分在途请求和撤权完成后的新请求。报告仅代表两批计费操作的观测值。

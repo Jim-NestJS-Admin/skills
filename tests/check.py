@@ -20,7 +20,19 @@ def check(workspace):
     # PyYAML 按 YAML 1.1 将未加引号的 on 解析为布尔值。
     events = workflow.get("on", workflow.get(True))
     require("pull_request" in events and not events["pull_request"], "开发分支之间的 PR 也须运行校验")
-    require(events["push"]["branches"] == ["main"], "推送检查仅在 main 执行")
+    require(set(events) == {"push", "pull_request"}, "请复核新增触发条件")
+    require(events["pull_request"] in (None, {}) and events["push"] == {"branches": ["main"]}, "PR 不限目标分支，推送仅允许 main")
+    job = workflow["jobs"]["skills"]
+    require("if" not in job and all("if" not in step for step in job["steps"]), "不得跳过分支间 PR 的技能校验")
+    if workspace and (workspace / "doc/.github/workflows/pages.yml").is_file():
+        pages = yaml.safe_load((workspace / "doc/.github/workflows/pages.yml").read_text(encoding="utf-8"))
+        triggers = pages.get("on", pages.get(True))
+        require(triggers == {"push": {"branches": ["main"]}, "pull_request": None, "workflow_dispatch": None}, "文档事件范围变更")
+        build, deploy = pages["jobs"]["build"], pages["jobs"]["deploy"]
+        gate = "github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')"
+        uploads = [s for s in build["steps"] if s.get("uses", "").startswith("actions/upload-pages-artifact@")]
+        require("if" not in build and len(uploads) == 1 and uploads[0].get("if") == gate, "文档构建或上传条件变更")
+        require(deploy.get("if") == gate and deploy["needs"] == "build", "Pages 发布条件变更")
     folders = {p.name: p for p in (ROOT / "skills").iterdir() if p.is_dir()}
     require(folders, "技能目录为空")
     for readme in ("README.md", "README.en.md"):
