@@ -117,3 +117,5 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 送审确认在写入事务中复核客户端、授权、账号、组织成员和角色。验证撤权先提交时拒绝写入，送审先提交时重试仍只有一条流程。菜单同步后按需授予 `notify:message:review`，同时要求本人消息详情权限。核对投递时区分未发出 `unsent`、明确拒绝 `rejected` 和结果未知 `review`。仅在核实回执后选择已收到、未收到并重试或停止。操作按记录版本互斥，原因与操作人随事务审计。重试前复核任务和收件权限。渠道失去去重能力时暂停自动重试。
 
 按 `results` 逐项核对 `unit`、`passed`、`skipped`、`errors`、`elapsedMs` 和 `reason`。顶层 passed 统计成功步骤。浏览器和恢复脚本按脚本计，Vitest 按选中用例计。`unmatched` 表示未命中，`skipped` 需区分未选择、缺少前提或选中后跳过。超时或失败时停下。每步默认 600000 毫秒，可用 `JIM_LOCAL_TIMEOUT_MS` 调整。只保存汇总，不上传原始日志。
+
+真实菜单回归与独立浏览器脚本分开执行。仅在本机临时库 jim_admin_local 和专用 Redis 完成初始引导后，核对 admin 的 18859 端口及 HTTP、WebSocket 代理归属，向测试进程显式传入 `JIM_LIVE_MENU=1` 和相同的临时配置，执行 `node test/live-menu.mjs`。按 default、platform、demo 分别核对中英文访问数，检查组织表头与平台 AI 用量边界。报告区分页面访问、真实写入与回读、模拟故障和未验证的外部服务。禁止保存验证码和登录材料。详见前后端 README。
