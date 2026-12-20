@@ -12,8 +12,26 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          path: skills
+      - uses: actions/checkout@v6
+        with:
+          repository: Jim-NestJS-Admin/server
+          ref: b6dd34b4fcf27e61f470d2750ebe5cedeed2ce13
+          persist-credentials: false
+          path: server
+      - uses: actions/checkout@v6
+        with:
+          repository: Jim-NestJS-Admin/admin
+          ref: c218139ae1785afb69e9756265321fc64ee0fc97
+          persist-credentials: false
+          path: admin
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack pnpm install --frozen-lockfile && corepack pnpm build
+        working-directory: server
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - run: python -m pip install PyYAML==6.0.3
-      - run: python -B tests/check.py
+      - run: python -B skills/tests/check.py --workspace . --cli

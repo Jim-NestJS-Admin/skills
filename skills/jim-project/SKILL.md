@@ -1,9 +1,11 @@
 ---
 name: jim-project
-description: 在 Jim NestJS Admin 中选择示例模块、检查项目版本或用 jim CLI 初始化前后端。
+description: 在 Jim NestJS Admin 中把业务需求拆成可验收的开发步骤，选择模块、检查版本、初始化项目或评估交付和升级。
 ---
 
 # Jim 项目初始化
+
+接到完整业务需求时，先按[从需求到验收](references/delivery.md)核对环境、业务规则与验收标准，按阶段选择技能。单个问题直接读相应小节，避免一次加载所有技能。
 
 先定位同级的 `server`、`admin` 和各自的项目约定。检查 `server/package.json` 的 jim 脚本与 `server/src/scripts/jim.ts`。若当前版本缺少命令，说明分支差异，别切换分支或直接调用陌生的全局同名工具。
 

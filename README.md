@@ -15,6 +15,8 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --list
 npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --agent codex --copy
 ```
 
+总目录安装后，从 `server` 运行 `pnpm jim plan ../.agents/skills/jim-crud/references/inspection.json --approval`。只使用后端自带版本时把 `../.agents/` 改为 `.agents/`。先在开发副本构建后端，并确认所选示例与当前技能来自同一目录。
+
 已有本地副本时，可以用本地路径替换 `Jim-NestJS-Admin/skills`。如果 server 下已有同名技能，先比对并保留一个来源，避免使用旧版。复制安装后，更新仓库不会自动更新项目副本，需重新安装。安装技能不会自动启动 MCP、创建数据库或授予写权限。
 
 ## 试一次供应商准入
@@ -50,6 +52,8 @@ npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --ag
 源码对照版本为 [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58)。分支功能在合并前可能尚未进入主线。每项技能可单独安装，正文使用中文。已实测 CLI 本地发现与 Codex 项目级复制，其他客户端需单独验收。
 
 维护者可在具备 Python 3 和 PyYAML 的环境运行 `python tests/check.py`。若相邻目录有对应版本的 server 和 admin，再运行 `python tests/check.py --workspace ..` 检查引用的源码入口。这些检查不访问数据库、不验证外部模型生成质量。
+
+基础校验包含相对链接、JSON 示例和 E2E 安全前置条件。可信开发副本在 server 构建后，从本仓运行 `python tests/check.py --workspace .. --cli`，核对命令帮助、双语指南一致性和两种安装路径的只读预览。CI 固定前后端版本，更新配套指南时同步版本号。
 
 ## 验收带明细的领用单
 
