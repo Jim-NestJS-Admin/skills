@@ -17,3 +17,7 @@ description: 为 Jim NestJS Admin 已有模块增加 NestJS 自定义动作、�
 ## 交付
 
 用隔离测试覆盖越权、旧版本、重复提交、事务回滚。接口变动在 server 执行 `pnpm openapi:export`，在 admin 执行 `pnpm gen:api`，检查生成差异及双语提示。
+
+## 多实例运行
+
+默认 APP_ROLE=all。新增后台任务时明确区分 api 和 worker，检查队列、计时器、启动扫描与重试入口。Worker 不监听 HTTP，仍须通过 Redis 发布刷新事件。分离模式先核对 SHARED_FILE_ROOT 与共享数据源、签名和加密配置。迁移单独执行。跨节点验证同键并发、撤权、重复消费、故障恢复与切回单进程。

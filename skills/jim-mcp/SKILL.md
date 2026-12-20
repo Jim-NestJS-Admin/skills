@@ -112,3 +112,7 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 送审时用 `workflow.preview_submission` 的版本、流程和摘要调用 `workflow.request_submission`，重试保持 requestId，原组织本人确认后用 `operation_status` 核实结果。禁止替用户确认。
 
 送审确认在写入事务中复核客户端、授权、账号、组织成员和角色。验证撤权先提交时拒绝写入，送审先提交时重试仍只有一条流程。菜单同步后按需授予 `notify:message:review`，同时要求本人消息详情权限。核对投递时区分未发出 `unsent`、明确拒绝 `rejected` 和结果未知 `review`。仅在核实回执后选择已收到、未收到并重试或停止。操作按记录版本互斥，原因与操作人随事务审计。重试前复核任务和收件权限。渠道失去去重能力时暂停自动重试。
+
+## 运行分工诊断
+
+用开发 MCP inspect_runtime 与 pnpm jim runtime 在相同环境中核对 APP_ROLE、HTTP 和后台消费职责。valid 只表示本地配置校验结果，runtimeVerified 保持 false。不要传密钥或本机目录给工具。业务 MCP 验收应从另一节点重试同一 requestId，撤销授权后在两个节点复查旧令牌，核对成功写入数和用量。
