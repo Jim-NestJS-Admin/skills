@@ -80,3 +80,7 @@ Start with the `assembly` report from `inspect_readiness` or run `pnpm jim readi
 Use jim-crud for single-table or one-child specs and jim-mcp with `inspect_import` to review columns and create permissions. Keep workbooks in the admin UI for human confirmation. Follow jim-testing for local baseline comparisons and release checks, and jim-project for lifecycle verification.
 
 The [inspection example](skills/jim-crud/references/inspection.json) covers non-priced lines. Use inspect_impact and audit_module before requesting run_checks. Check local conflicts and migrations with jim upgrade-check and compare sanitized measurements with compare_business.
+
+## Multi-instance checks
+
+Keep all for single-process deployments. Run pnpm jim runtime or the development MCP tool inspect_runtime offline first. For loopback observations use pnpm jim runtime --live or pass live to inspect_runtime outside offline mode. Distinguish a missing heartbeat from an unavailable observation and a failed operation. Follow the server README to test takeover, dependency outages, rollback and menu navigation in isolation.
