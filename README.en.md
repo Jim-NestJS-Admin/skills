@@ -1,5 +1,7 @@
 # Jim NestJS Admin Skills
 
+Start with `jim-project` for deployment. Use `jim-testing` to separate input checks, container runs and restore drills. See [Docker and 1Panel](https://jim-nestjs-admin.github.io/doc/en/deployment/panel.html).
+
 [简体中文](README.md) · [MIT License](LICENSE)
 
 Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with **jim-crud** and **jim-approval** to preview a change before writing any files. The skill instructions are in Chinese.
@@ -12,6 +14,8 @@ With Node.js and Git installed, open the directory containing server and admin. 
 npx skills@1.11.0 add Jim-NestJS-Admin/skills --list
 npx skills@1.11.0 add Jim-NestJS-Admin/skills --skill jim-crud jim-approval --agent codex --copy
 ```
+
+Build the backend in a development copy. From `server`, run `pnpm jim plan ../.agents/skills/jim-crud/references/inspection.json --approval` for a workspace install. For the server bundle use `.agents/` in place of `../.agents/`. Select the example next to the active skill.
 
 If you already have a checkout, replace `Jim-NestJS-Admin/skills` with its local path. Check for bundled copies in server before installing a skill with the same name. Keep one source per skill. Reinstall to update copied files. Installation does not start MCP, provision databases or grant write access.
 
@@ -48,6 +52,8 @@ Expect the assistant to identify the existing `purchasing/supplier` module, pres
 Reference revisions are [server 35ce4b7](https://github.com/Jim-NestJS-Admin/server/commit/35ce4b7e172c90ba4fcaff571c2d7be3efb51183) · [admin 7ae61cc](https://github.com/Jim-NestJS-Admin/admin/commit/7ae61cc5f5c74d521edc49f69976458c7f965c58). Some features may still be on review branches. Each skill is independently installable. Local discovery and project-level copying for Codex were tested. Other clients still need verification.
 
 With Python 3 and PyYAML, run `python tests/check.py`. If server and admin are sibling checkouts, run `python tests/check.py --workspace ..` to check referenced source paths. Neither check accesses a database or evaluates model behavior.
+
+The basic check covers local links, JSON examples and E2E safeguards. After building the trusted server checkout, run `python tests/check.py --workspace .. --cli` from this repository to check CLI help, bilingual guide parity and previews in both install locations. Update the pinned CI revisions when updating bundled guides.
 
 ## Verify a request with line items
 

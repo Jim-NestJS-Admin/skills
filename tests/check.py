@@ -1,8 +1,13 @@
 """校验技能目录、入口、两份索引和可选的项目源码引用。"""
 
 import argparse
+import json
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 import yaml
 
@@ -15,7 +20,73 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def check(workspace):
+def check_content(root):
+    commands = set()
+    for path in [*root.glob("README*.md"), *(root / "skills").rglob("*.md")]:
+        text = path.read_text(encoding="utf-8")
+        for link in re.findall(r"\]\(([^)\s]+)\)", text):
+            url = urlsplit(link)
+            if url.scheme in ("http", "https", "mailto") or link.startswith("#"):
+                continue
+            dest = (path.parent / unquote(url.path)).resolve()
+            require(not url.scheme and not url.netloc and dest.is_relative_to(root.resolve())
+                    and dest.is_file(), f"{path} 相对链接无效 {link}")
+        commands.update(re.findall(r"\bpnpm jim ([a-z][\w-]*)", text))
+        if "test:e2e" in text or ".e2e-spec.ts" in text:
+            before = re.split(r"test:e2e|\.e2e-spec\.ts", text, 1)[0]
+            for term in ("DB_TEST_NAME", "_test", "获准清空", "Redis", "外发"):
+                require(term in before, f"{path} 测试前缺少 {term}")
+    specs = sorted((root / "skills").glob("*/references/*.json"))
+    require(specs, "缺少业务示例")
+    for spec in specs:
+        obj = json.loads(spec.read_text(encoding="utf-8"))
+        require(obj.get("version") == 1 and isinstance(obj.get("fields"), list)
+                and obj["fields"] and obj.get("moduleName") and obj.get("businessName"),
+                f"{spec} 不是可预览的模块规格")
+    return commands, specs
+
+
+def check_cli(workspace, commands, specs):
+    server = workspace.resolve() / "server"
+    binary = server / "dist/scripts/jim.js"
+
+    def run(cwd, *args):
+        result = subprocess.run(["node", str(binary), *args], cwd=cwd, check=True,
+                                capture_output=True, encoding="utf-8", timeout=60)
+        return json.loads(result.stdout)
+
+    help_text = run(server, "--help")["help"]
+    supported = {part.split()[0] for part in help_text.split("jim -- ", 1)[1].split(" | ")}
+    require(not commands - supported, f"未知 Jim 命令 {sorted(commands - supported)}")
+    with tempfile.TemporaryDirectory() as tmp:
+        cwd = Path(tmp) / "server"
+        cwd.mkdir()
+        for spec in specs:
+            relative = spec.relative_to(ROOT)
+            for base, prefix in [(cwd.parent, "../"), (cwd, "")]:
+                target = base / ".agents" / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                source = spec if prefix else server / ".agents" / relative
+                require(json.loads(source.read_text(encoding="utf-8")) ==
+                        json.loads(spec.read_text(encoding="utf-8")), f"示例版本漂移 {relative}")
+                shutil.copyfile(source, target)
+                result = run(cwd, "plan", prefix + ".agents/" + relative.as_posix(), "--approval")
+                require(result.get("valid") is True, f"示例无法规划 {relative}")
+        for lang in ("zh", "en"):
+            rel = Path(f"skills/jim-crud/references/guide.{lang}.md")
+            guide = (ROOT / rel).read_text(encoding="utf-8")
+            require(guide == (server / ".agents" / rel).read_text(encoding="utf-8"),
+                    f"指南版本漂移 {lang}")
+            require("pnpm jim plan ../.agents/skills/jim-crud/references/inspection.json --approval" in guide,
+                    f"巡检示例安装路径不一致 {lang}")
+    print(f"已验证 {len(commands)} 个 CLI 子命令、{len(specs)} 个规格和两种安装路径")
+
+
+def check(workspace, cli=False):
+    commands, specs = check_content(ROOT)
+    if cli:
+        require(workspace, "--cli 需要 --workspace 和已构建的后端")
+        check_cli(workspace, commands, specs)
     workflow = yaml.safe_load((ROOT / ".github/workflows/check.yml").read_text(encoding="utf-8"))
     # PyYAML 按 YAML 1.1 将未加引号的 on 解析为布尔值。
     events = workflow.get("on", workflow.get(True))
@@ -24,6 +95,8 @@ def check(workspace):
     require(events["pull_request"] in (None, {}) and events["push"] == {"branches": ["main"]}, "PR 不限目标分支，推送仅允许 main")
     job = workflow["jobs"]["skills"]
     require("if" not in job and all("if" not in step for step in job["steps"]), "不得跳过分支间 PR 的技能校验")
+    require(any("--workspace ." in step.get("run", "") and "--cli" in step.get("run", "")
+                for step in job["steps"]), "CI 须验证配套仓库和 CLI 示例")
     if workspace and (workspace / "doc/.github/workflows/pages.yml").is_file():
         pages = yaml.safe_load((workspace / "doc/.github/workflows/pages.yml").read_text(encoding="utf-8"))
         triggers = pages.get("on", pages.get(True))
@@ -65,4 +138,6 @@ def check(workspace):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, help="同时包含 server 和 admin 的目录")
-    check(parser.parse_args().workspace)
+    parser.add_argument("--cli", action="store_true", help="在可信开发副本用已构建的后端验证规格")
+    args = parser.parse_args()
+    check(args.workspace, args.cli)

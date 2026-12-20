@@ -5,6 +5,8 @@ description: 开发或排查 Jim NestJS Admin 独立会员登录、站点入口�
 
 # Jim 会员与设备
 
+**E2E 前置检查**　按 jim-testing 核对 DB_HOST、DB_TEST_NAME 与实际连接，须为本轮独占且明确获准清空的 `_test` 库，和业务库分离。Redis 使用独立实例或本轮独占前缀，核实清理范围，禁用外发。生产、预发布、环境不明或缺少清理授权时停在静态审查，不运行测试。
+
 先核对 `server/src/modules/member/service/access.ts`、`server/src/modules/member/service/login.ts` 和 `admin/src/views/member/client.vue`。区分会员身份、后台操作者、入口配置和单次登录会话，勿复用后台管理员令牌读取会员接口。
 
 ## 登录与设备

@@ -5,6 +5,8 @@ description: 调整 Jim NestJS Admin 的审批设计器、节点钩子、主单�
 
 # Jim 工作流规则
 
+**E2E 前置检查**　按 jim-testing 核对 DB_HOST、DB_TEST_NAME 与实际连接，须为本轮独占且明确获准清空的 `_test` 库，和业务库分离。Redis 使用独立实例或本轮独占前缀，核实清理范围，禁用外发。生产、预发布、环境不明或缺少清理授权时停在静态审查，不运行测试。
+
 先区分流程定义、已发布版本和运行中的实例。检查 `server/src/modules/workflow/service/workflow-rules.ts`、`server/src/modules/workflow/service/workflow-runtime.service.ts` 与 `admin/src/views/workflow/NodeSettings.vue`。只改设计器时也要确认服务端会拒绝伪造配置。
 
 ## 选择机制
