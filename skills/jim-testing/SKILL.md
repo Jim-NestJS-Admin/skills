@@ -129,3 +129,7 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 ## 多实例验收
 
 按 server README 准备一次性专库，在没有同库其他消费者时显式启用 JIM_CLUSTER_TEST 并运行 node test/runtime-cluster.mjs。记录单机与双节点样本、任务实际次数、跨节点注销和故障恢复。不同 E2E 套件使用不同测试库和 Redis 前缀。同端口浏览器测试串行，按 admin README 使用 JIM_LIVE_NODES=2 核对两个代理标记。结束清理临时服务和凭据。
+
+### Docker 发布验证
+
+只在一次性 Linux 检出中显式运行 JIM_STACK_TEST=1 bash test/compose-stack.sh。先检查 Docker 上下文、测试项目名、空目录、TLS 与端口。记录首次初始化、相同数据重建、旧版到候选版再回退、双 API 和双 Worker 停启、独立卷恢复以及登录、附件哈希、实时连接和注销。清理仅限本轮临时资源。分别列出配置校验、真实进程、容器和跨主机证据，缺少 Docker 引擎时不得报告镜像通过。

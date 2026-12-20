@@ -1,5 +1,7 @@
 # Jim NestJS Admin Skills
 
+Start with `jim-project` for deployment. Use `jim-testing` to separate input checks, container runs and restore drills. See [Docker and 1Panel](https://jim-nestjs-admin.github.io/doc/en/deployment/panel.html).
+
 [简体中文](README.md) · [MIT License](LICENSE)
 
 Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with **jim-crud** and **jim-approval** to preview a change before writing any files. The skill instructions are in Chinese.

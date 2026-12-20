@@ -1,5 +1,7 @@
 # Jim NestJS Admin Skills
 
+部署任务从 `jim-project` 进入，用 `jim-testing` 区分配置、镜像运行和恢复演练。参阅 [Docker 与 1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)。
+
 [English](README.en.md) · [MIT 许可证](LICENSE)
 
 给使用 Jim NestJS Admin 开发业务的 AI 助手提供项目约定、源码入口和验收步骤。第一次使用建议先装 **jim-crud** 和 **jim-approval**，从一次只读预览开始。
