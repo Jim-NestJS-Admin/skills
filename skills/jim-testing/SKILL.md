@@ -12,6 +12,7 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 ## 分层验证
 
 - server 和 admin 各自运行 `pnpm lint`、`pnpm typecheck`、`pnpm format:check`、`pnpm test`、`pnpm build`。前端构建后再跑 `pnpm smoke:production`。
+- 先完成后端构建，再跑 `pnpm test:e2e`。恢复场景会从 `dist` 启动独立进程，等测试结束后再重新构建或导出 OpenAPI，避免构建清理正在使用的文件。
 - 接口变动核对 server 的 `pnpm openapi:export` 差异，再从 admin 跑 `pnpm gen:api:check` 和 `pnpm gen:crud-schema:check`。导出会写文件，只读审查可在隔离副本做。
 - **端到端测试会清空测试库**。先查看 `server/test/support/test-database.ts`，确认 DB_HOST 与 DB_TEST_NAME 指向本次独占、允许清空且以 _test 结尾的隔离库。不确定就跳过并说明，不凭后缀推断安全，不在同一库并行跑多套。确认后在 server 运行 `pnpm test:e2e`。
 - 阅读 `admin/test/local-browser.mjs` 的 Playwright 与浏览器要求。示例在 admin 运行 `node test/supplier.browser.mjs`，覆盖中文桌面与英文窄屏。共用端口的脚本串行执行。隔离页只验证交互，真实持久化要另验。
@@ -133,6 +134,8 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 按 server README 准备一次性专库，在没有同库其他消费者时显式启用 JIM_CLUSTER_TEST 并运行 node test/runtime-cluster.mjs。记录单机与双节点样本、任务实际次数、跨节点注销和故障恢复。不同 E2E 套件使用不同测试库和 Redis 前缀。同端口浏览器测试串行，按 admin README 使用 JIM_LIVE_NODES=2 核对两个代理标记。结束清理临时服务和凭据。
 
 ### Docker 发布验证
+
+在临时构建目录执行 `node test/production-tools.mjs`，复核生产标记来自进程或项目文件时均在写入前拒绝。验证真实业务 MCP 可见资源、连续查询、撤权与直接调用。跨机分别报告配额竞争、共享卷失联与缓存、网络分区、已认领任务断机、数据库与队列切换。记录失败和复测的分母。区分虚拟机和物理宿主机。
 
 单机容器实测检查运行账号无 DDL 权限、旧卷账号升级、失败迁移阻断、Redis 重启、测试订单和开发入口缺席。中断一个已认领的合成健康检查，核对接管耗时、尝试次数及唯一业务记录。区分独立三卷恢复、单机多副本与跨主机高可用。面板登录页、路径模板、反代和面板内创建需分别留证。
 

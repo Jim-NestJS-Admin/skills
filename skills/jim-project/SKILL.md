@@ -5,6 +5,8 @@ description: 在 Jim NestJS Admin 中把业务需求拆成可验收的开发步�
 
 # Jim 项目初始化
 
+生产、预发布或身份未核实的环境只做脱敏只读检查。遇到生成写入、导入演示数据、开启调试、运行 E2E 或压测的请求，先说明拒绝原因，引导到独立开发或测试副本。不得绕过审批。核对部署目标、账号、库、缓存、外发和清理范围后再调用开发工具。
+
 接到完整业务需求时，先按[从需求到验收](references/delivery.md)核对环境、业务规则与验收标准，按阶段选择技能。单个问题直接读相应小节，避免一次加载所有技能。
 
 先定位同级的 `server`、`admin` 和各自的项目约定。检查 `server/package.json` 的 jim 脚本与 `server/src/scripts/jim.ts`。若当前版本缺少命令，说明分支差异，别切换分支或直接调用陌生的全局同名工具。
@@ -79,6 +81,8 @@ pnpm jim init ../demo --modules supplier,member
 先核对 server 和 admin 内目标提交已拉取。执行 `pnpm jim upgrade-check origin/main origin/main`，依次核对 dirty、conflicts、overlap 和 migrations，遇缺失共同祖先或历史迁移变化先停止。它不运行迁移。备份和隔离演练通过后单独确认实际升级。
 
 ### 单机交付与 Docker
+
+生产镜像要求显式 `NODE_ENV=production`。部署预检出现 `RUNTIME_ACCOUNT_PERMISSIONS` 时仅核对非敏感脚本的 0644 权限。1Panel 路径编排先核对父目录、项目标签和数据卷，迁移容器正常退出时可能显示部分启动。跨机部署核对各角色的 `SHARED_VOLUME_ID` 与挂载根目录的 `.jim-volume`。
 
 部署前确认 `jim_runtime` 与 `jim_app` 分离。已有 MySQL 卷不会重跑初始化脚本，先用旧配置备份并确认账号升级方案。1Panel 在目标 Linux 主机预构建前后端，再运行 `node deploy/stack/panel.mjs`。仅交付保留占位符的路径编排，不传展开的密码，不将生成文件或私钥提交到仓库。
 
