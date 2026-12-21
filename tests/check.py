@@ -79,6 +79,8 @@ def check_cli(workspace, commands, specs):
         for lang in ("zh", "en"):
             rel = Path(f"skills/jim-crud/references/guide.{lang}.md")
             guide = (ROOT / rel).read_text(encoding="utf-8")
+            require(all(item in guide for item in ('--lang en', '"lang": "en"', 'preview_spec', 'write_spec')),
+                    f"预览与写入语言参数缺失 {lang}")
             require(guide == (server / ".agents" / rel).read_text(encoding="utf-8"),
                     f"指南版本漂移 {lang}")
             require("pnpm jim plan ../.agents/skills/jim-crud/references/inspection.json --approval" in guide,
