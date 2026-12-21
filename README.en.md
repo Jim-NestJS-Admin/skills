@@ -1,5 +1,7 @@
 # Jim NestJS Admin Skills
 
+Start a new project with the [neutral entry](skills/jim-crud/references/resource.json) from `jim-crud`. Verify generation, permissions and registration. Add `--with-examples` to both export commands only when you want the removable demo scripts.
+
 Start with `jim-project` for deployment. Use `jim-testing` to separate input checks, container runs and restore drills. See [Docker and 1Panel](https://jim-nestjs-admin.github.io/doc/en/deployment/panel.html). The CLI and development MCP inspect files offline. On an authorized Linux host, check volume ownership with `node deploy/stack/panel.mjs --check` before starting. After startup use `--status` to verify the migration, mounts, image tags and health.
 
 [简体中文](README.md) · [MIT License](LICENSE)

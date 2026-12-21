@@ -1,5 +1,9 @@
 # Jim NestJS Admin Skills
 
+新项目先用 `jim-crud` 的 [资料条目](skills/jim-crud/references/resource.json) 验证生成、权限与交付。按需选择案例，演示脚本通过 `jim init --with-examples` 导出，可独立移除。
+
+Use the neutral entry specification for the first project. Select example assets explicitly and review protected files before retrying a partial write.
+
 部署任务从 `jim-project` 进入，用 `jim-testing` 区分配置、镜像运行和恢复演练。参阅 [Docker 与 1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)。 `pnpm jim deployment` 和开发 MCP 只做静态检查。按[交付指南](skills/jim-project/references/delivery.md)单独验证卷归属、实际挂载和迁移结果。
 
 [English](README.en.md) · [MIT 许可证](LICENSE)

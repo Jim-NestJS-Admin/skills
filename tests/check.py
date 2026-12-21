@@ -75,7 +75,7 @@ def check_cli(workspace, commands, specs):
                 if spec.name == "receiving.json":
                     doc = result["document"]
                     require(doc["preventSelfReview"] and doc["pricing"]["scale"] == 2
-                            and doc["pricing"]["stockPosting"] is False, "采购核价与入库边界漂移")
+                            and "stockPosting" not in doc["pricing"], "通用核价结果包含示例专属字段")
         for lang in ("zh", "en"):
             rel = Path(f"skills/jim-crud/references/guide.{lang}.md")
             guide = (ROOT / rel).read_text(encoding="utf-8")
