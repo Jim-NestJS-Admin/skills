@@ -1,5 +1,7 @@
 # Jim NestJS Admin Skills
 
+**Jim NestJS Admin v1.0.0** · [四仓配套版本](https://jim-nestjs-admin.github.io/doc/changelog/releases.html) · [Compatible versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html)
+
 新项目先用 `jim-crud` 的 [资料条目](skills/jim-crud/references/resource.json) 验证生成、权限与交付。按需选择案例，演示脚本通过 `jim init --with-examples` 导出，可独立移除。
 
 Use the neutral entry specification for the first project. Select example assets explicitly and review protected files before retrying a partial write.
