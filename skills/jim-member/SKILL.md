@@ -21,4 +21,4 @@ description: 开发或排查 Jim NestJS Admin 独立会员登录、站点入口�
 
 ## 受限帮助页
 
-对照 `server/examples/nuxt-member/private-help.ts`。专用站点的域名、入口、租户与分发凭据在服务器固定绑定。每次读取正文和附件前请求会员本人接口，匿名、他站、停用、退出都要用旧链接验拒。禁止把密钥下发浏览器或接入公共代理。
+演示脚本需用源仓或在创建时加 `--with-examples`。对照 `server/examples/nuxt-member/private-help.ts`。专用站点的域名、入口、租户与分发凭据在服务器固定绑定。每次读取正文和附件前请求会员本人接口，匿名、他站、停用、退出都要用旧链接验拒。禁止把密钥下发浏览器或接入公共代理。
