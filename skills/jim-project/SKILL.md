@@ -89,3 +89,5 @@ pnpm jim init ../demo --modules supplier,member
 开发依赖用 `server/deploy/docker-compose.yml`，完整栈用 `server/deploy/stack/docker-compose.yml`。核对前后端提交、镜像标签、TLS 与私有卷。先用 pnpm jim deployment 或 inspect_deployment 检查输入，禁止把部署配置或私钥发给助手。默认 all，启用 split 前先把 JIM_ROLE 设为 api。仅空库初始化，首次改密后退役两份初始密码并改为 upgrade。升级要独立确认目标、迁移、备份和回退策略。1Panel 通过路径编排时复核相对路径、项目名与代理网络。
 
 1Panel 在实际主机运行 `node deploy/stack/panel.mjs --status`。核对迁移、API 和前端的镜像 ID 与发布记录。遇到 `PANEL_IMAGE` 时保持摘流，检查同标签重建、镜像缺失或容器仍使用旧版。只在隔离环境用不同构建演练升级与兼容回退。
+
+恢复前先停写，按同一租户和存储范围独立采集元数据、对象、用量、任务、业务标记及有序迁移。在开发副本用 `pnpm jim reconcile manifest.json` 比对脱敏清单。出现 `different` 或 `insufficient` 先保留副本排查，不自动补写、清理孤立对象或切换流量。
