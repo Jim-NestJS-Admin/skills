@@ -72,6 +72,10 @@ def check_cli(workspace, commands, specs):
                 shutil.copyfile(source, target)
                 result = run(cwd, "plan", prefix + ".agents/" + relative.as_posix(), "--approval")
                 require(result.get("valid") is True, f"示例无法规划 {relative}")
+                if spec.name == "receiving.json":
+                    doc = result["document"]
+                    require(doc["preventSelfReview"] and doc["pricing"]["scale"] == 2
+                            and doc["pricing"]["stockPosting"] is False, "采购核价与入库边界漂移")
         for lang in ("zh", "en"):
             rel = Path(f"skills/jim-crud/references/guide.{lang}.md")
             guide = (ROOT / rel).read_text(encoding="utf-8")
