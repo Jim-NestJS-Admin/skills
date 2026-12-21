@@ -11,6 +11,9 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 
 ## 分层验证
 
+- 两个源码仓干净且后端已构建时，在 server 运行 `pnpm test:export`，核对默认、按需和演示脚本导出。单独验证隔离库迁移、菜单和权限。
+- 对同一资源用两个租户、两个组织和一个受限角色比较界面、API、CSV 和业务 MCP。核对脱敏、不可搜索字段、无权导出与撤权后的旧令牌。未开放的动作必须拒绝。
+
 - server 和 admin 各自运行 `pnpm lint`、`pnpm typecheck`、`pnpm format:check`、`pnpm test`、`pnpm build`。前端构建后再跑 `pnpm smoke:production`。
 - 先完成后端构建，再跑 `pnpm test:e2e`。恢复场景会从 `dist` 启动独立进程，等测试结束后再重新构建或导出 OpenAPI，避免构建清理正在使用的文件。
 - 接口变动核对 server 的 `pnpm openapi:export` 差异，再从 admin 跑 `pnpm gen:api:check` 和 `pnpm gen:crud-schema:check`。导出会写文件，只读审查可在隔离副本做。
