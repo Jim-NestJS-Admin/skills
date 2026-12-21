@@ -125,4 +125,4 @@ inspect_readiness 与 inspect_impact 的 cycleEdges 仅展示目录环内静态�
 
 ### 离线部署检查
 
-开发 MCP 的 `inspect_deployment` 不接收参数，只读固定路径。对照 `pnpm jim deployment` 的 issues。检查通过仍返回 runtimeVerified 和 rollbackVerified 为 false。报告错误码和整改步骤，不传密码、证书私钥、部署环境文件或 docker compose config 的完整输出。业务 MCP 无部署操作权限。
+开发 MCP 的 `inspect_deployment` 不接收参数，只读固定路径。对照 `pnpm jim deployment` 的 issues。检查通过仍返回 runtimeVerified 和 rollbackVerified 为 false。报告错误码和整改步骤，不传密码、证书私钥、部署环境文件或 docker compose config 的完整输出。业务 MCP 无部署操作权限。 若返回 panel，只报告 generated、问题码和下一步。volumeOwnershipVerified 和 migrationVerified 保持 false，不能用离线结果判定容器可用。

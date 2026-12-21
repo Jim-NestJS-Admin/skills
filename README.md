@@ -1,6 +1,6 @@
 # Jim NestJS Admin Skills
 
-部署任务从 `jim-project` 进入，用 `jim-testing` 区分配置、镜像运行和恢复演练。参阅 [Docker 与 1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)。
+部署任务从 `jim-project` 进入，用 `jim-testing` 区分配置、镜像运行和恢复演练。参阅 [Docker 与 1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)。 `pnpm jim deployment` 和开发 MCP 只做静态检查。按[交付指南](skills/jim-project/references/delivery.md)单独验证卷归属、实际挂载和迁移结果。
 
 [English](README.en.md) · [MIT 许可证](LICENSE)
 
