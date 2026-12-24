@@ -1,16 +1,38 @@
 # Jim NestJS Admin Skills
 
-**Jim NestJS Admin v1.0.0** · Use the [matching versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html) of the server, admin UI and documentation.
+**Jim NestJS Admin v1.1.0** · Use the [matching versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html) of the server, admin UI and documentation.
 
-Start a new project with the [neutral entry](skills/jim-crud/references/resource.json) from `jim-crud`. Verify generation, permissions and registration. Add `--with-examples` to both export commands only when you want the removable demo scripts.
+Use the [device tutorial](https://jim-nestjs-admin.github.io/doc/en/quick/assistant.html) after your first login. To check a minimal export instead, start with the [neutral entry](skills/jim-crud/references/resource.json). Only add `--with-examples` to both export commands when you need the removable demo scripts.
 
 Start with `jim-project` for deployment. Use `jim-testing` to separate input checks, container runs and restore drills. See [Docker and 1Panel](https://jim-nestjs-admin.github.io/doc/en/deployment/panel.html). The CLI and development MCP inspect files offline. On an authorized Linux host, check volume ownership with `node deploy/stack/panel.mjs --check` before starting. After startup use `--status` to verify the migration, mounts, image tags and health.
 
 [简体中文](README.md) · [MIT License](LICENSE)
 
-Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with **jim-crud** and **jim-approval** to preview a change before writing any files. The skill instructions are in Chinese.
+Project-specific guidance for AI assistants working on Jim NestJS Admin. Start with a read-only preview before writing files. The skill instructions are in Chinese.
+
+## First device page
+
+Follow [AI setup](https://jim-nestjs-admin.github.io/doc/en/ai-development/intro.html) to install `jim-project`, `jim-crud` and `jim-permission`. Confirm the active Skill paths, start the [offline MCP server](https://jim-nestjs-admin.github.io/doc/en/dev-mcp/connect.html), then use the [device walkthrough](https://jim-nestjs-admin.github.io/doc/en/quick/assistant.html) for preview, registration and testing. The alternative exercise below adds approvals.
+
+## Develop a business plugin
+
+See the [plugin guide](skills/jim-crud/references/plugin.en.md). In a built `server`, run `pnpm jim plugin create fulfillment ./my-plugin` for an order scaffold or export `plugin.json` in the generator. Call development MCP's `read_guide` with topic `plugin` and use `inspect_plugin` with public fields only. Omit scripts and file references. Authorized operators handle offline signing and [installation in the UI](https://jim-nestjs-admin.github.io/doc/en/modules/plugins.html).
+
+## Preview an independent CRUD module
+
+Run `pnpm jim module --help` on the matching backend. Call `inspect_module` with the [fulfillment order specification](skills/jim-crud/references/module.json). Look for `fulfillment-order` in `module.name`. Follow the [module guide](skills/jim-crud/references/module.en.md) to test reads, writes, permissions, deployment and restart with shared MySQL and Redis. For pure calculations, use the next section.
+
+## Preview an independent calculation service
+
+Run `pnpm jim service --help` on the matching backend. If the command is missing, check your version. Call development MCP's `inspect_module` with the [parcel specification](skills/jim-crud/references/service.json). Expect `service.name` to equal `warehouse-parcel`. Follow the [service guide](skills/jim-crud/references/service.en.md) to check permissions and the worker before an operator updates settings and restarts the host. By default, computation stays in the application.
+
+## Compare token usage
+
+Read the [batch format and controls](https://jim-nestjs-admin.github.io/doc/en/ai-development/usage.html#experiment). Run `node --test tests/usage.test.mjs` for synthetic checks and `node tools/usage.mjs sample.json` for one anonymized four-group batch. Use Node 22 without additional packages. No model calls are made. Keep raw exports and configuration secrets outside Git.
 
 ## Install in a project
+
+For the optional supplier exercise, use the two Skills below. Skip this installation for the device tutorial.
 
 With Node.js and Git installed, open the directory containing server and admin. Use the [Skills CLI](https://github.com/vercel-labs/skills) to list skills from the public repository and copy two into the current Codex project.
 

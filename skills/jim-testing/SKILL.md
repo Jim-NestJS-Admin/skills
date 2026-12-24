@@ -20,6 +20,8 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 - **端到端测试会清空测试库**。先查看 `server/test/support/test-database.ts`，确认 DB_HOST 与 DB_TEST_NAME 指向本次独占、允许清空且以 _test 结尾的隔离库。不确定就跳过并说明，不凭后缀推断安全，不在同一库并行跑多套。确认后在 server 运行 `pnpm test:e2e`。
 - 阅读 `admin/test/local-browser.mjs` 的 Playwright 与浏览器要求。示例在 admin 运行 `node test/supplier.browser.mjs`，覆盖中文桌面与英文窄屏。共用端口的脚本串行执行。隔离页只验证交互，真实持久化要另验。
 - 开发文档仓库可用时，同步中英文，运行 `npm run check:api` 和 `npm run build`，不自动部署。
+- 侧栏改动检查折叠、Ctrl K 搜索、子菜单选中线和底部头像。从账号菜单进入个人中心，在深蓝侧栏搭配浅色页面、暗色模式和 360px 窄屏下逐项切换，确认只有当前链接带 aria-current，文字清晰且能返回工作台。
+- 上传改动在 admin 运行 `node test/upload.browser.mjs`。另在联动页面验证进度面板收起、搜索、追加文件、预览返回及退出清理。区分模拟分片交互和真实文件落盘。
 
 按实际执行记录命令、环境、通过数、跳过原因与待验证风险。失败要保留首个有效错误，避免仅重跑到偶然通过。
 
@@ -124,7 +126,7 @@ description: 为 Jim NestJS Admin 的前后端或文档改动安排单测、隔�
 
 按 `results` 逐项核对 `unit`、`passed`、`skipped`、`errors`、`elapsedMs` 和 `reason`。顶层 passed 统计成功步骤。浏览器和恢复脚本按脚本计，Vitest 按选中用例计。`unmatched` 表示未命中，`skipped` 需区分未选择、缺少前提或选中后跳过。超时或失败时停下。每步默认 600000 毫秒，可用 `JIM_LOCAL_TIMEOUT_MS` 调整。只保存汇总，不上传原始日志。
 
-真实菜单回归与独立浏览器脚本分开执行。仅在本机临时库 jim_admin_local 和专用 Redis 完成初始引导后，核对 admin 的 18859 端口及 HTTP、WebSocket 代理归属，向测试进程显式传入 `JIM_LIVE_MENU=1` 和相同的临时配置，执行 `node test/live-menu.mjs`。按 default、platform、demo 分别核对中英文访问数，检查组织表头与平台 AI 用量边界。报告区分页面访问、真实写入与回读、模拟故障和未验证的外部服务。禁止保存验证码和登录材料。详见前后端 README。
+真实菜单回归与独立浏览器脚本分开执行。仅在本机临时库 jim_admin_local 和专用 Redis 完成初始引导后，核对 admin 的 18859 端口及 HTTP、WebSocket 代理归属，向测试进程显式传入 `JIM_LIVE_MENU=1` 和相同的临时配置，执行 `node test/live-menu.mjs`。按 default、platform、demo 分别核对中英文访问数，检查组织表头及列名。报告区分页面访问、真实写入与回读、模拟故障和未验证的外部服务。禁止保存验证码和登录材料。详见前后端 README。
 
 ## 业务操作验收
 
