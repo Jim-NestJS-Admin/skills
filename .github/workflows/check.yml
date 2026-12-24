@@ -16,13 +16,13 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Jim-NestJS-Admin/server
-          ref: e366e7f3bfd442bbb9982d9040770eaadca979e4
+          ref: 8906ac632a37b27d0844005c8e6b6786ab9ddfa8
           persist-credentials: false
           path: server
       - uses: actions/checkout@v6
         with:
           repository: Jim-NestJS-Admin/admin
-          ref: 4bad7a787b23593bf716dd2256bab3af28e05d21
+          ref: 0482cf0c4abac9d675f9ef0247c3d15b2999f19a
           persist-credentials: false
           path: admin
       - uses: actions/setup-node@v4
