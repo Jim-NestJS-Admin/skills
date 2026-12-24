@@ -72,11 +72,30 @@ def check_cli(workspace, commands, specs):
                 shutil.copyfile(source, target)
                 result = run(cwd, "plan", prefix + ".agents/" + relative.as_posix(), "--approval")
                 require(result.get("valid") is True, f"示例无法规划 {relative}")
+                if spec.name == "module.json":
+                    module = result.get("module", {})
+                    require(module.get("command") == "pnpm jim module init fulfillment-order fulfillment/order"
+                            and module.get("shared") == ["mysql", "redis"]
+                            and module.get("runtimeVerified") is False and "service" not in result,
+                            "整模块规划必须独立于纯计算服务")
+                if spec.name == "service.json":
+                    service = result.get("service", {})
+                    require(service.get("command") == "pnpm jim service init warehouse-parcel warehouse/warehouse-parcel"
+                            and service.get("permission") in result["permissions"]
+                            and service.get("runtimeVerified") is False, "独立服务规划与权限声明不一致")
                 if spec.name == "receiving.json":
                     doc = result["document"]
                     require(doc["preventSelfReview"] and doc["pricing"]["scale"] == 2
                             and "stockPosting" not in doc["pricing"], "通用核价结果包含示例专属字段")
         for lang in ("zh", "en"):
+            for topic in ("plugin", "service", "module"):
+                extra = Path(f"skills/jim-crud/references/{topic}.{lang}.md")
+                ref = (ROOT / extra).read_text(encoding="utf-8")
+                require(ref == (server / ".agents" / extra).read_text(encoding="utf-8"),
+                        f"独立服务指南版本漂移 {topic} {lang}")
+                guide = run(cwd, "read", topic, "--lang", lang)
+                require(guide["text"] == ref.split("\n", 1)[1].strip() and guide["next"] is None,
+                        f"本地服务指南与技能不一致 {topic} {lang}")
             rel = Path(f"skills/jim-crud/references/guide.{lang}.md")
             guide = (ROOT / rel).read_text(encoding="utf-8")
             require(all(item in guide for item in ('--lang en', '"lang": "en"', 'preview_spec', 'write_spec')),

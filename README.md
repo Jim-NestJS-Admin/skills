@@ -1,18 +1,38 @@
 # Jim NestJS Admin Skills
 
-**Jim NestJS Admin v1.0.0** · [四仓配套版本](https://jim-nestjs-admin.github.io/doc/changelog/releases.html) · [Compatible versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html)
+**Jim NestJS Admin v1.1.0** · [四仓配套版本](https://jim-nestjs-admin.github.io/doc/changelog/releases.html) · [Compatible versions](https://jim-nestjs-admin.github.io/doc/en/changelog/releases.html)
 
-新项目先用 `jim-crud` 的 [资料条目](skills/jim-crud/references/resource.json) 验证生成、权限与交付。按需选择案例，演示脚本通过 `jim init --with-examples` 导出，可独立移除。
-
-Use the neutral entry specification for the first project. Select example assets explicitly and review protected files before retrying a partial write.
+首次登录后跟着[设备管理教程](https://jim-nestjs-admin.github.io/doc/quick/assistant.html)练习。只验证最小导出时选用 `jim-crud` 的[资料条目](skills/jim-crud/references/resource.json)。可移除的演示脚本按需用 `jim init --with-examples` 导出。
 
 部署任务从 `jim-project` 进入，用 `jim-testing` 区分配置、镜像运行和恢复演练。参阅 [Docker 与 1Panel](https://jim-nestjs-admin.github.io/doc/deployment/panel.html)。 `pnpm jim deployment` 和开发 MCP 只做静态检查。按[交付指南](skills/jim-project/references/delivery.md)单独验证卷归属、实际挂载和迁移结果。
 
 [English](README.en.md) · [MIT 许可证](LICENSE)
 
-给使用 Jim NestJS Admin 开发业务的 AI 助手提供项目约定、源码入口和验收步骤。第一次使用建议先装 **jim-crud** 和 **jim-approval**，从一次只读预览开始。
+给使用 Jim NestJS Admin 开发业务的 AI 助手提供项目约定、源码入口和验收步骤。首次使用从只读预览开始。
+
+## 第一个设备页面
+
+按 [AI 开发入门](https://jim-nestjs-admin.github.io/doc/ai-development/intro.html) 安装 `jim-project`、`jim-crud`、`jim-permission`。核对加载路径，连接[离线开发 MCP](https://jim-nestjs-admin.github.io/doc/dev-mcp/connect.html)，再按[设备管理实战](https://jim-nestjs-admin.github.io/doc/quick/assistant.html)完成预览、登记和验收。下方另一个案例包含审批。
+
+## 开发业务插件
+
+打开[插件开发指南](skills/jim-crud/references/plugin.zh.md)，在已构建的 `server` 用 `pnpm jim plugin create fulfillment ./my-plugin` 获取订单脚手架。也可从代码生成器导出 `plugin.json`。在开发 MCP 中调用 `read_guide` 的 `plugin` 主题与 `inspect_plugin`，仅提供去掉脚本和文件引用的公开声明。离线签发和[后台安装](https://jim-nestjs-admin.github.io/doc/modules/plugins.html)由授权人员执行。
+
+## 预览独立 CRUD 模块
+
+在配套后端运行 `pnpm jim module --help`。用 [履约订单规格](skills/jim-crud/references/module.json) 调用 `inspect_module`，检查 `module.name` 为 `fulfillment-order`。按[整模块指南](skills/jim-crud/references/module.zh.md)验证共享 MySQL 和 Redis 下的读写、授权、部署和重启。仅拆出无副作用的计算时用下一节。
+
+## 预览独立计算服务
+
+在配套后端运行 `pnpm jim service --help`。若没有该命令，先核对源码版本。用 [包裹规格](skills/jim-crud/references/service.json) 调用开发 MCP 的 `inspect_module`，检查 `service.name` 为 `warehouse-parcel`。按[服务指南](skills/jim-crud/references/service.zh.md)确认权限和计算实例，再由运维修改配置、重启主站。默认仍在单体内运行。
+
+## 对照 Token 用量
+
+[查看批次格式和控制条件](https://jim-nestjs-admin.github.io/doc/ai-development/usage.html#experiment)。用 `node --test tests/usage.test.mjs` 执行合成测试，用 `node tools/usage.mjs sample.json` 汇总一批脱敏后的四组用量。使用 Node 22，无额外依赖，不调用模型。原始导出和配置密钥均应留在仓库外。
 
 ## 安装到当前项目
+
+下方两项技能用于可选的供应商练习。只做设备教程时跳过本节。
 
 准备好 Node.js 和 Git，进入同时包含 server 和 admin 的工作目录。用 [Skills CLI](https://github.com/vercel-labs/skills) 直接查看公开仓库中的技能，再为当前 Codex 项目安装两项技能。
 

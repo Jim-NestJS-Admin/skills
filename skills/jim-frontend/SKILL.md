@@ -1,11 +1,17 @@
 ---
 name: jim-frontend
-description: 修改 Jim NestJS Admin 已有 Vue 3 页面、PlusForm 表单、虚拟表格、工具栏、详情、左右分栏或国际化时使用。
+description: 修改 Jim NestJS Admin 已有 Vue 3 页面、侧栏、个人中心、上传队列、PlusForm 表单、虚拟表格、工具栏、详情、左右分栏或国际化时使用。
 ---
 
 # Jim 前端页面
 
-先读 `admin/src/components/Crud/README.md` 和 `admin/src/components/Crud/types.ts`，找到同资源的页面、端口及生成接口。先判断问题来自 Schema、通用组件还是页面插槽，避免单页例外改变所有列表。
+修改 CRUD 时先读 `admin/src/components/Crud/README.md` 和 `admin/src/components/Crud/types.ts`，找到同资源的页面、端口及生成接口。先判断问题来自 Schema、通用组件还是页面插槽，避免单页例外改变所有列表。
+
+## 导航与文件中心
+
+工作台垂直导航由 `admin/src/layout/components/lay-sidebar/NavVertical.vue` 组织。折叠按钮放在面包屑左侧，账号入口固定在侧栏底部。一级图标在 `admin/src/layout/components/lay-sidebar/components/sideIcons.ts` 映射，保留自定义图标回退和服务端菜单值。个人中心用 `admin/src/views/system/AccountSettings.vue` 的 RouterLink 和局部样式，避免继承工作台菜单背景。
+
+文件中心复用 `admin/src/views/file/FileUpload.vue` 和 `admin/src/views/file/upload-queue.ts`。拖放仅限文件管理主区域。右下角进度面板可收起，避开分页，无遮罩、无焦点锁。追加文件串行处理，预览切页保留队列，会话重置时中止并清空。
 
 ## 修改入口
 
